@@ -18,6 +18,8 @@ export const useCartStore = defineStore('cart', () => {
   const items = ref<CartItem[]>([])
   const coupon = ref<Coupon | null>(null)
   const uid = ref<string | null>(null)
+  /** localStorage / Firestore'dan ilk yükleme bitti mi (cart-not-empty middleware bekler) */
+  const ready = ref(false)
 
   const count = computed(() => items.value.reduce((n, i) => n + i.quantity, 0))
   const subtotal = computed(() => calcSubtotal(items.value))
@@ -68,6 +70,18 @@ export const useCartStore = defineStore('cart', () => {
 
   function removeCoupon() {
     coupon.value = null
+  }
+
+  function whenReady(): Promise<void> {
+    if (ready.value) return Promise.resolve()
+    return new Promise((resolve) => {
+      const stop = watch(ready, (r) => {
+        if (r) {
+          stop()
+          resolve()
+        }
+      })
+    })
   }
 
   // --- kalıcılık ---
@@ -129,8 +143,8 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   return {
-    items, coupon, count, subtotal, discount, shipping, total, remainingForFreeShipping, isEmpty,
+    items, coupon, ready, count, subtotal, discount, shipping, total, remainingForFreeShipping, isEmpty,
     addItem, setQuantity, removeItem, clear, applyCoupon, removeCoupon,
-    restoreLocal, syncWithRemote, detachRemote,
+    restoreLocal, syncWithRemote, detachRemote, whenReady,
   }
 })

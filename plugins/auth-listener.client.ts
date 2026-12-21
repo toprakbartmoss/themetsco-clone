@@ -13,11 +13,15 @@ export default defineNuxtPlugin({
 
     onAuthStateChanged(useFirebase().auth, async (fbUser) => {
       await auth.setFromFirebase(fbUser)
-      if (fbUser) {
-        await Promise.all([cart.syncWithRemote(fbUser.uid), favorites.syncWithRemote(fbUser.uid)])
-      } else {
-        cart.detachRemote()
-        favorites.detachRemote()
+      try {
+        if (fbUser) {
+          await Promise.all([cart.syncWithRemote(fbUser.uid), favorites.syncWithRemote(fbUser.uid)])
+        } else {
+          cart.detachRemote()
+          favorites.detachRemote()
+        }
+      } finally {
+        cart.ready = true
       }
     })
   },
