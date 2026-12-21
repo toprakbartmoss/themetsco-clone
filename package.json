@@ -1,0 +1,46 @@
+{
+  "name": "themetsco-clone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "api": "tsx watch server-api/src/index.ts",
+    "api:start": "tsx server-api/src/index.ts",
+    "dev:all": "concurrently -n api,web -c green,cyan \"npm:api\" \"npm:dev\"",
+    "build": "nuxt build",
+    "generate": "concurrently -k -s first -n api,gen \"npm:api:start\" \"wait-on tcp:3001 && nuxt generate\"",
+    "preview": "nuxt preview",
+    "data": "tsx server-api/scripts/generate-data.ts",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@pinia/nuxt": "^1.0.4",
+    "firebase": "^13.5.1",
+    "nuxt": "^3.21.11",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.5.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@vue/test-utils": "^2.6.0",
+    "concurrently": "^10.1.0",
+    "cors": "^2.8.6",
+    "eslint": "^10.17.0",
+    "express": "^5.3.0",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4",
+    "wait-on": "^9.5.1"
+  }
+}
