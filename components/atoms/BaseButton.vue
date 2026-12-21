@@ -9,7 +9,9 @@ const props = withDefaults(defineProps<{
   type?: 'button' | 'submit' | 'reset'
   /** Yalnız ikon içeren butonlar için erişilebilir ad */
   label?: string
-}>(), { variant: 'primary', size: 'md', block: false, loading: false, disabled: false, to: undefined, type: 'button', label: undefined })
+  /** ikon metnin sağında (hedef sitedeki "KEŞFET →" gibi) */
+  iconEnd?: boolean
+}>(), { variant: 'primary', size: 'md', block: false, loading: false, disabled: false, to: undefined, type: 'button', label: undefined, iconEnd: false })
 
 const NuxtLink = resolveComponent('NuxtLink')
 const isLink = computed(() => !!props.to && !props.disabled)
@@ -20,7 +22,7 @@ const inactive = computed(() => props.disabled || props.loading)
   <component
     :is="isLink ? NuxtLink : 'button'"
     class="btn"
-    :class="[`btn--${variant}`, `btn--${size}`, { 'btn--block': block, 'btn--loading': loading }]"
+    :class="[`btn--${variant}`, `btn--${size}`, { 'btn--block': block, 'btn--loading': loading, 'btn--icon-end': iconEnd }]"
     :to="isLink ? to : undefined"
     :type="isLink ? undefined : type"
     :disabled="isLink ? undefined : inactive"
@@ -46,6 +48,7 @@ const inactive = computed(() => props.disabled || props.loading)
 .btn--md { min-height: 44px; padding: 0 20px; }
 .btn--lg { min-height: 54px; padding: 0 28px; font-size: var(--fs-md); }
 .btn--block { display: flex; width: 100%; }
+.btn--icon-end { flex-direction: row-reverse; }
 
 .btn--primary { background: var(--c-accent); color: var(--c-on-accent); }
 .btn--primary:hover:not(:disabled) { background: var(--c-accent-hover); }

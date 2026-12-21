@@ -41,7 +41,7 @@ onBeforeUnmount(stop)
         <div class="hero__content">
           <p class="hero__title">{{ b.title }}</p>
           <p class="hero__sub">{{ b.subtitle }}</p>
-          <BaseButton :to="b.ctaHref" :tabindex="i === index ? 0 : -1">
+          <BaseButton :to="b.ctaHref" icon-end :tabindex="i === index ? 0 : -1">
             {{ b.ctaLabel }}
             <template #icon><BaseIcon name="arrow-right" :size="18" /></template>
           </BaseButton>
@@ -68,7 +68,7 @@ onBeforeUnmount(stop)
 </template>
 
 <style scoped>
-.hero { position: relative; overflow: hidden; border: 1px solid var(--c-border); background: var(--c-surface-1); }
+.hero { position: relative; overflow: hidden; border: 1px solid var(--c-border); background: var(--c-surface-3); }
 .hero__track { display: flex; transition: transform 0.5s var(--ease); }
 .hero__slide { position: relative; flex: 0 0 100%; aspect-ratio: 4 / 5; }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -76,8 +76,8 @@ onBeforeUnmount(stop)
   position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
   padding: 24px 20px 48px; background: linear-gradient(transparent, rgb(0 0 0 / 85%));
 }
-.hero__title { font-size: clamp(1.75rem, 6vw, 3.5rem); font-weight: 700; line-height: 1; text-transform: uppercase; }
-.hero__sub { color: var(--c-text-muted); font-size: var(--fs-sm); }
+.hero__title { font-size: clamp(1.75rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+.hero__sub { color: var(--c-text); font-size: 0.9rem; }
 .hero__arrow {
   position: absolute; top: 50%; translate: 0 -50%; display: none; place-items: center; width: 40px; height: 40px;
   background: var(--c-bg); border: 1px solid var(--c-border); color: var(--c-text);
@@ -90,8 +90,9 @@ onBeforeUnmount(stop)
 .hero__dot.is-active { width: 40px; background: var(--c-accent); }
 
 @media (min-width: 768px) {
-  .hero__slide { aspect-ratio: 1920 / 700; }
-  .hero__content { left: 8%; right: auto; bottom: 15%; padding: 0; background: none; }
+  .hero__slide { aspect-ratio: 5 / 2; }
+  /* hedef: içerik soldan ~%6, alttan 55px; altta yumuşak karartma */
+  .hero__content { padding: 60px 6% 55px; background: linear-gradient(transparent, rgb(0 0 0 / 70%)); }
   .hero__arrow { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__track { transition: none; } }

@@ -52,7 +52,7 @@ useHead({ title: 'Sepetim', meta: [{ name: 'robots', content: 'noindex' }] })
 
       <OCheckoutSummary :show-items="false" show-coupon class="cart__summary">
         <template #action>
-          <BaseButton size="lg" block to="/odeme/adres">ÖDEMEYE GEÇ <template #icon><BaseIcon name="arrow-right" :size="18" /></template></BaseButton>
+          <BaseButton size="lg" block icon-end to="/odeme/adres">ÖDEMEYE GEÇ <template #icon><BaseIcon name="arrow-right" :size="18" /></template></BaseButton>
         </template>
       </OCheckoutSummary>
     </div>
@@ -70,11 +70,11 @@ useHead({ title: 'Sepetim', meta: [{ name: 'robots', content: 'noindex' }] })
 </template>
 
 <style scoped>
-.cart { display: flex; flex-direction: column; gap: 16px; }
+.cart { display: flex; flex-direction: column; gap: var(--gap); }
 .cart__icon { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 1px solid var(--c-border); color: var(--c-text-muted); }
 .cart__icon:hover { color: var(--c-danger); border-color: var(--c-danger); }
 .cart__empty { padding: 32px 16px; }
-.cart__grid { display: grid; gap: 16px; }
+.cart__grid { display: grid; gap: var(--gap); }
 .cart__main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .cart__ship { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: var(--fs-sm); }
 .cart__ship strong, .cart__ship--ok { color: var(--c-accent); }
