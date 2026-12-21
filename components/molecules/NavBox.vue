@@ -20,7 +20,7 @@ const NuxtLink = resolveComponent('NuxtLink')
 </template>
 
 <style scoped>
-.nav { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; background: transparent; border: 1px solid var(--c-border); border-radius: 0; color: var(--c-text); font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: var(--ls-caps); white-space: nowrap; transition: border-color 0.15s var(--ease), color 0.15s var(--ease); }
+.nav { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; background: var(--c-surface-1); border: 1px solid var(--c-border); border-radius: 0; color: var(--c-text); font-size: var(--fs-xs); font-weight: 500; text-transform: uppercase; letter-spacing: var(--ls-caps); white-space: nowrap; transition: border-color 0.15s var(--ease), color 0.15s var(--ease); }
 .nav:hover { border-color: var(--c-accent); color: var(--c-accent); }
 .nav--active { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
 .nav--active:hover { color: var(--c-on-accent); background: var(--c-accent-hover); }

@@ -24,7 +24,7 @@ watch(() => route.fullPath, () => {
         <BaseIcon name="menu" :size="22" />
       </button>
 
-      <BaseLogo class="header__logo" />
+      <div class="header__logo"><BaseLogo /></div>
 
       <nav class="header__nav" aria-label="Ana menü">
         <NavBox label="YENİ GELENLER" to="/yeni-gelenler" :active="route.path === '/yeni-gelenler'" />
@@ -60,27 +60,27 @@ watch(() => route.fullPath, () => {
 .header {
   position: sticky; top: 0; z-index: var(--z-header);
   background: var(--c-bg);
-  border-bottom: 1px solid var(--c-border);
 }
 .header__bar {
-  display: flex; align-items: center; gap: 16px;
-  height: var(--header-h);
+  display: flex; align-items: center; gap: var(--gap);
+  height: var(--header-h); padding-block: 10px;
 }
-.header__logo { flex-shrink: 0; }
-.header__nav { display: none; gap: 8px; margin-inline: auto; }
-.header__icons { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.header__logo { display: flex; align-items: center; height: 100%; flex-shrink: 0; }
+.header__nav { display: none; flex: 1; gap: var(--gap); height: 100%; }
+.header__nav > * { flex: 1; justify-content: center; height: 100%; }
+.header__icons { display: flex; align-items: center; margin-left: auto; height: 100%; }
 .header__nav + .header__icons { margin-left: 0; }
 .header__icon {
   position: relative; display: grid; place-items: center;
-  width: 42px; height: 42px; background: none; border: 0; color: var(--c-text);
+  width: 44px; height: 48px; background: none; border: 0; color: var(--c-text);
   transition: color 0.15s var(--ease);
 }
 .header__icon:hover, .header__icon--active { color: var(--c-accent); }
 .header__icon--wa { display: none; }
-.header__count { position: absolute; top: 4px; right: 2px; }
+.header__count { position: absolute; top: 6px; right: 4px; }
 .header__burger {
-  display: grid; place-items: center; width: 40px; height: 40px;
-  background: none; border: 1px solid var(--c-border); color: var(--c-text);
+  display: grid; place-items: center; width: 44px; height: 100%;
+  background: var(--c-surface-1); border: 1px solid var(--c-border); color: var(--c-text);
 }
 
 @media (min-width: 768px) {
@@ -88,6 +88,13 @@ watch(() => route.fullPath, () => {
 }
 @media (min-width: 1200px) {
   .header__burger { display: none; }
+  /* hedef sitede logo kutusu bir ürün kartı sütunu genişliğinde */
+  .header__logo {
+    width: calc((100% - 3 * var(--gap)) / 4); justify-content: center;
+    background: var(--c-surface-1); border: 1px solid var(--c-border);
+  }
   .header__nav { display: flex; }
+  .header__icon { width: 80px; }
+  .header__count { right: 22px; }
 }
 </style>
