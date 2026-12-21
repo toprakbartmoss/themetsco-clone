@@ -15,7 +15,7 @@ export function useFormValidation<F extends Record<string, string>>(initial: F, 
     const list = schema[field] ?? []
     const err = runRules(values[field] ?? '', list)
     if (err) errors[field] = err
-    else delete errors[field]
+    else errors[field] = undefined
     return !err
   }
 
@@ -36,8 +36,8 @@ export function useFormValidation<F extends Record<string, string>>(initial: F, 
 
   function reset(next: Partial<F> = {}) {
     Object.assign(values, initial, next)
-    for (const k of Object.keys(errors) as (keyof F)[]) delete errors[k]
-    for (const k of Object.keys(touched) as (keyof F)[]) delete touched[k]
+    for (const k of Object.keys(errors) as (keyof F)[]) errors[k] = undefined
+    for (const k of Object.keys(touched) as (keyof F)[]) touched[k] = false
   }
 
   // dokunulmuş alan değişince hatayı canlı güncelle
@@ -50,7 +50,7 @@ export function useFormValidation<F extends Record<string, string>>(initial: F, 
     },
   )
 
-  const isValid = computed(() => Object.keys(errors).length === 0)
+  const isValid = computed(() => Object.values(errors).every(e => !e))
 
   return { values, errors, touched, touch, validate, validateField, reset, isValid }
 }
