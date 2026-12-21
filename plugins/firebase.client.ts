@@ -10,7 +10,8 @@ export default defineNuxtPlugin({
   name: 'firebase',
   setup() {
     const cfg = useRuntimeConfig().public
-    const useEmulator = cfg.firebaseUseEmulator === 'true'
+    // Nuxt .env'deki "true" değerini boolean'a çevirir; ikisini de kabul et
+    const useEmulator = String(cfg.firebaseUseEmulator) === 'true'
 
     const app = getApps()[0] ?? initializeApp({
       apiKey: cfg.firebaseApiKey || 'demo-key',
