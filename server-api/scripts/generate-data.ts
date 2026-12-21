@@ -305,8 +305,8 @@ for (const s of series) {
   write(join(IMG, 'series', `${s.slug}.svg`), seriesBannerSvg(s.name, s.tagline, seeded(`b-${s.slug}`)))
   write(join(IMG, 'series', `${s.slug}-logo.svg`), seriesLogoSvg(s.name, seeded(`l-${s.slug}`)))
 }
-for (const c of categories) write(join(IMG, 'categories', `${c.slug}.svg`), categorySvg(c.name, seeded(`c-${c.slug}`)))
-write(join(IMG, 'categories', 'tum-urunler.svg'), categorySvg('TÜM ÜRÜNLER', seeded('c-tum-urunler')))
+for (const c of categories) write(join(IMG, 'categories', `${c.slug}.svg`), categorySvg(seeded(`c-${c.slug}`)))
+for (const extra of ['tum-urunler', 'yeni-gelenler']) write(join(IMG, 'categories', `${extra}.svg`), categorySvg(seeded(`c-${extra}`)))
 for (const b of banners) write(join(IMG, 'banners', `${b.id}.svg`), bannerSvg(1920, 700, seeded(`h-${b.id}`)))
 for (const c of campaigns) write(join(IMG, 'banners', `campaign-${c.slug}.svg`), bannerSvg(1920, 700, seeded(`k-${c.slug}`)))
 for (const g of guides) write(join(IMG, 'guides', `${g.slug}.svg`), guideSvg(seeded(`g-${g.slug}`)))

@@ -140,10 +140,9 @@ export function seriesLogoSvg(name: string, rng: Rng): string {
     + words.map((wd, i) => `<text x="200" y="${320 + i * 34}" fill="${WHITE}" font-family="Arial,sans-serif" font-weight="700" font-size="30" text-anchor="middle" letter-spacing="3">${esc(wd)}</text>`).join(''))
 }
 
-export function categorySvg(label: string, rng: Rng): string {
-  return wrap(600, 600, art(600, 600, rng)
-    + `<rect x="40" y="480" width="14" height="14" fill="${NEON}"/>`
-    + `<text x="64" y="493" fill="${WHITE}" font-family="Arial,sans-serif" font-weight="700" font-size="30" letter-spacing="2">${esc(label)}</text>`)
+/** Kategori kutusu görseli: 4:5 soyut desen. Başlık görselin üstüne değil, arayüzdeki şeride yazılır. */
+export function categorySvg(rng: Rng): string {
+  return wrap(600, 750, art(600, 750, rng))
 }
 
 export const guideSvg = (rng: Rng): string => wrap(1200, 630, art(1200, 630, rng))
