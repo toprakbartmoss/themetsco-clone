@@ -75,6 +75,8 @@ export function useProductList(key: string, base: () => ProductQuery, endpoint =
     extraMeta.value = null
   })
 
+  refreshIfPrerendered(route.query, asyncData.refresh)
+
   const items = computed(() => [...(asyncData.data.value?.data ?? []), ...extra.value])
   const meta = computed<PageMeta | null>(() => extraMeta.value ?? asyncData.data.value?.meta ?? null)
 

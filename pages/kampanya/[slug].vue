@@ -39,6 +39,7 @@ const { data, status, refresh } = await useAsyncData(
   },
   { watch: [slug, sort] },
 )
+refreshIfPrerendered(route.query, refresh)
 if (!data.value) {
   throw createError({ statusCode: 404, statusMessage: 'Kampanya bulunamadı', fatal: true })
 }
