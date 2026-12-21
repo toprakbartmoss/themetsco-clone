@@ -1,4 +1,31 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readFileSync } from 'node:fs'
+
+/**
+ * Önceden üretilecek rotalar veriden okunur. Link taraması tek başına yetmez:
+ * "daha fazla ürün" link olmadığı için bazı ürün sayfalarına ulaşamaz.
+ */
+function slugsOf(file: string): string[] {
+  const rows = JSON.parse(readFileSync(new URL(`./server-api/data/${file}.json`, import.meta.url), 'utf8')) as { slug: string }[]
+  return rows.map(r => r.slug)
+}
+const isGenerate = process.argv.includes('generate')
+// SSG sayfaları (routeRules'taki prerender: true) her iki modda da açıkça listelenir
+const ssgRoutes = [
+  '/iletisim', '/rehber',
+  ...slugsOf('pages').map(s => `/bilgi/${s}`),
+  ...slugsOf('guides').map(s => `/rehber/${s}`),
+]
+// `nuxt build`: yalnız SSG sayfaları üretilir, SSR sayfaları sunucuda çizilir.
+// `nuxt generate` (statik yayın): her şey üretilir.
+const prerenderRoutes = !isGenerate ? ssgRoutes : [
+  ...ssgRoutes, '/', '/koleksiyon/tum-urunler',
+  ...slugsOf('products').map(s => `/urun/${s}`),
+  ...slugsOf('categories').map(s => `/koleksiyon/${s}`),
+  ...slugsOf('series').map(s => `/seri/${s}`),
+  ...slugsOf('campaigns').map(s => `/kampanya/${s}`),
+]
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: true },
@@ -72,6 +99,7 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: { crawlLinks: true, routes: ['/bilgi/sss', '/iletisim', '/rehber'] },
+    // build'de link taraması kapalı: açık olunca SSR sayfaları da statikleşiyordu
+    prerender: { crawlLinks: isGenerate, routes: prerenderRoutes },
   },
 })
