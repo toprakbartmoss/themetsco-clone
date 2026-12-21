@@ -45,7 +45,6 @@ const seeded = (key: string): Rng => mulberry32(hashSeed(key))
 const TR_MAP: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }
 const slugify = (s: string): string =>
   s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => TR_MAP[c] ?? c).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const upper = (s: string): string => s.toLocaleUpperCase('tr')
 const round50 = (n: number): number => Math.round(n / 50) * 50
 
 const write = (path: string, content: string): void => {
