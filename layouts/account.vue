@@ -19,7 +19,7 @@
 
 <style scoped>
 .acc-layout { display: flex; flex-direction: column; min-height: 100vh; }
-.acc { display: grid; gap: 16px; padding-top: 16px; flex: 1; align-content: start; }
+.acc { display: grid; gap: var(--gap); flex: 1; align-content: start; }
 .acc__main { min-width: 0; }
 @media (min-width: 1200px) {
   .acc { grid-template-columns: 280px minmax(0, 1fr); align-items: start; }

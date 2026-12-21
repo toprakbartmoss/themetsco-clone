@@ -23,11 +23,15 @@
   --fs-lg: 1.125rem;
   --fs-xl: 1.5rem;
   --fs-2xl: 2.25rem;
+  --fs-section: 2rem;
+  --fs-page-title: 1.5625rem;
+  --bar-h: 54px;
   --ls-caps: 0.06em;
 
   --radius: 0;
-  --gap: 12px;
-  --container: 1440px;
+  /* hedef sitede tüm kutular arasında 10px boşluk var */
+  --gap: 10px;
+  --container: 1680px;
   --gutter: 16px;
   --header-h: 70px;
 
@@ -37,8 +41,4 @@
   --z-toast: 100;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@media (min-width: 768px) {
-  :root { --gutter: 24px; }
 }

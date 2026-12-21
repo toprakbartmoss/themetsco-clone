@@ -50,7 +50,7 @@ const links = [
 
 <style scoped>
 .info-layout { display: flex; flex-direction: column; min-height: 100vh; }
-.info { display: grid; gap: 16px; padding-top: 16px; flex: 1; align-content: start; }
+.info { display: grid; gap: var(--gap); flex: 1; align-content: start; }
 .info__main { min-width: 0; }
 .info__nav { display: none; }
 .info__link { display: block; padding: 9px 12px; font-size: var(--fs-sm); color: var(--c-text-muted); border-left: 2px solid transparent; }

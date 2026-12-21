@@ -30,7 +30,7 @@ usePageSeo(() => ({
     </EmptyState>
     <OHeroCarousel v-else-if="data" :banners="data.banners" />
 
-    <OCategoryShowcase title="ÜRÜN KATEGORİLERİ" :categories="catalog.productTypes" />
+    <OCategoryShowcase title="ÜRÜN KATEGORİLERİ" :categories="catalog.productTypes" show-all />
 
     <OProductCarousel title="YENİ GELENLER" :products="data?.fresh ?? []" :loading="status === 'pending'" link-to="/yeni-gelenler" />
 
@@ -46,7 +46,7 @@ usePageSeo(() => ({
 
     <OProductCarousel title="EN ÇOK SATANLAR" :products="data?.best ?? []" :loading="status === 'pending'" link-to="/koleksiyon/tum-urunler?sirala=cok-satan" />
 
-    <OCategoryShowcase title="TEMALAR" :categories="catalog.themes.slice(0, 9)" />
+    <OCategoryShowcase title="KOLEKSİYONLAR" :categories="catalog.themes.slice(0, 9)" />
 
     <section v-if="data?.guides.length" class="home__guides">
       <SectionHeader title="BEDEN, BASKI VE KOMBİN REHBERİ" link-to="/rehber" />
@@ -64,12 +64,12 @@ usePageSeo(() => ({
 </template>
 
 <style scoped>
-.home { display: flex; flex-direction: column; gap: 40px; }
-.home__series { display: flex; flex-direction: column; gap: 16px; }
+.home { display: flex; flex-direction: column; gap: var(--gap); }
+.home__series { display: flex; flex-direction: column; gap: var(--gap); }
 .home__series-row { display: grid; grid-auto-flow: column; grid-auto-columns: 120px; gap: var(--gap); overflow-x: auto; scrollbar-width: none; }
 .home__series-item { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--c-border); background: var(--c-surface-1); text-align: center; font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-caps); }
 .home__series-item:hover { border-color: var(--c-accent); color: var(--c-accent); }
-.home__guides { display: flex; flex-direction: column; gap: 16px; }
+.home__guides { display: flex; flex-direction: column; gap: var(--gap); }
 .home__guides-grid { display: grid; gap: var(--gap); }
 .home__guide:hover { border-color: var(--c-accent); }
 .home__guide-body { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
