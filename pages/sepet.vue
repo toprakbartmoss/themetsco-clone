@@ -28,11 +28,9 @@ useHead({ title: 'Sepetim', meta: [{ name: 'robots', content: 'noindex' }] })
       </template>
     </PageTitleBar>
 
-    <div v-if="cart.isEmpty" class="cart__empty panel">
-      <EmptyState icon="cart" title="SEPETİNİZ ŞİMDİLİK BOŞ" description="Bir sonraki favorini keşfet.">
-        <BaseButton to="/koleksiyon/tum-urunler">ALIŞVERİŞE DEVAM ET</BaseButton>
-      </EmptyState>
-    </div>
+    <EmptyState v-if="cart.isEmpty" class="cart__empty" icon="cart" title="SEPETİNİZ ŞİMDİLİK BOŞ" description="Bir sonraki favorini keşfet.">
+      <BaseButton to="/koleksiyon/tum-urunler">ALIŞVERİŞE DEVAM ET</BaseButton>
+    </EmptyState>
 
     <div v-else class="cart__grid">
       <div class="cart__main">
@@ -73,7 +71,7 @@ useHead({ title: 'Sepetim', meta: [{ name: 'robots', content: 'noindex' }] })
 .cart { display: flex; flex-direction: column; gap: var(--gap); }
 .cart__icon { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 1px solid var(--c-border); color: var(--c-text-muted); }
 .cart__icon:hover { color: var(--c-danger); border-color: var(--c-danger); }
-.cart__empty { padding: 32px 16px; }
+.cart__empty { min-height: 240px; justify-content: center; }
 .cart__grid { display: grid; gap: var(--gap); }
 .cart__main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .cart__ship { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: var(--fs-sm); }
