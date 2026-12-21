@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Address } from '~/types'
 
-withDefaults(defineProps<{ address: Address; selectable?: boolean; selected?: boolean }>(), { selectable: false, selected: false })
+withDefaults(defineProps<{ address: Address; selectable?: boolean; selected?: boolean; deletable?: boolean }>(), { selectable: false, selected: false, deletable: true })
 const emit = defineEmits<{ edit: []; delete: []; select: [] }>()
 </script>
 
@@ -18,7 +18,7 @@ const emit = defineEmits<{ edit: []; delete: []; select: [] }>()
         {{ selected ? 'Seçili' : 'Bu adresi seç' }}
       </BaseButton>
       <BaseButton size="sm" variant="ghost" @click="emit('edit')"><template #icon><BaseIcon name="edit" :size="14" /></template>Düzenle</BaseButton>
-      <BaseButton size="sm" variant="ghost" @click="emit('delete')"><template #icon><BaseIcon name="trash" :size="14" /></template>Sil</BaseButton>
+      <BaseButton v-if="deletable" size="sm" variant="ghost" @click="emit('delete')"><template #icon><BaseIcon name="trash" :size="14" /></template>Sil</BaseButton>
     </footer>
   </article>
 </template>

@@ -7,7 +7,7 @@ const emit = defineEmits<{ go: [key: string] }>()
   <nav aria-label="Ödeme adımları">
     <ol class="steps">
       <li v-for="(s, i) in steps" :key="s.key" class="step" :class="{ 'step--current': s.key === current, 'step--done': completed?.includes(s.key) }">
-        <button v-if="completed?.includes(s.key) && s.key !== current" type="button" class="step__btn" @click="emit('go', s.key)">
+        <button v-if="completed?.includes(s.key) && s.key !== current" type="button" class="step__btn" :aria-label="`${s.label} adımına dön`" @click="emit('go', s.key)">
           <span class="step__num"><BaseIcon name="check" :size="12" /></span><span class="step__label">{{ s.label }}</span>
         </button>
         <span v-else class="step__btn step__btn--static" :aria-current="s.key === current ? 'step' : undefined">

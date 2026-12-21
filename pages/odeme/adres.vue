@@ -36,6 +36,7 @@ function next() {
           :key="a.id"
           :address="a"
           selectable
+          :deletable="false"
           :selected="checkout.address?.id === a.id"
           @select="checkout.setAddress(a); error = ''"
           @edit="ui.openAddressForm(a)"
