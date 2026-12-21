@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calcDiscount, calcShipping, calcSubtotal, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../../utils/cart'
-import { discountPercent, formatPrice } from '../../utils/format'
+import { discountPercent, displayCase, formatPrice } from '../../utils/format'
 import { safeRedirect } from '../../utils/redirect'
 import type { CartItem, Coupon } from '../../types'
 
@@ -44,5 +44,13 @@ describe('biçimleme ve güvenlik yardımcıları', () => {
     expect(safeRedirect('/\\evil.com')).toBe('/hesabim')
     expect(safeRedirect('https://evil.com')).toBe('/hesabim')
     expect(safeRedirect(undefined)).toBe('/hesabim')
+  })
+})
+
+describe('displayCase', () => {
+  it('Türkçe ve İngilizce kelimeleri doğru küçültür', () => {
+    expect(displayCase('OVERSIZE TİŞÖRT')).toBe('Oversize Tişört')
+    expect(displayCase('VOID PILOT UYANIŞ OVERSIZE HOODIE')).toBe('Void Pilot Uyanış Oversize Hoodie')
+    expect(displayCase('FİLM / DİZİ')).toBe('Film / Dizi')
   })
 })

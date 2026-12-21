@@ -16,12 +16,16 @@ export function discountPercent(price: number, oldPrice: number | null): number 
 }
 
 /**
- * "OVERSIZE TİŞÖRT" → "Oversize Tişört". Kategori adları Türkçe ve İngilizce kelime karışık olduğundan
- * 'tr' yerel ayarı "Oversıze" üretir; İ elle çevrilip İngilizce kurallarla küçültülür.
+ * "OVERSIZE TİŞÖRT" → "Oversize Tişört". Adlarda Türkçe ve İngilizce kelimeler karışık:
+ * Türkçe harf (ÇĞİÖŞÜ) içeren kelime 'tr', diğerleri 'en' kurallarıyla küçültülür
+ * (yalnız 'tr' kullanılsa "Oversıze", yalnız 'en' kullanılsa "Uyaniş" çıkar).
  */
 export function displayCase(upper: string): string {
   return upper
-    .replace(/İ/g, 'i')
-    .toLocaleLowerCase('en')
-    .replace(/(^|\s|\/)(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase('tr'))
+    .split(/(\s+|\/)/)
+    .map((word) => {
+      const lower = /[ÇĞİÖŞÜ]/.test(word) ? word.toLocaleLowerCase('tr') : word.toLocaleLowerCase('en')
+      return lower.charAt(0).toLocaleUpperCase('tr') + lower.slice(1)
+    })
+    .join('')
 }
