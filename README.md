@@ -55,6 +55,51 @@ Gerçek bir Firebase projesi kullanmak için `.env` içindeki `NUXT_PUBLIC_FIREB
 | `npm run lint` | ESLint (Atomic Design katman kuralı dahil) |
 | `npm test` | Vitest birim testleri |
 
+## Canlı yayın (Firebase Hosting + Render)
+
+Firebase'in ücretsiz Spark planında sunucu kodu çalışmadığı için yayın iki parçalı:
+
+| Parça | Nerede | Not |
+|---|---|---|
+| Site (statik HTML) | Firebase Hosting | `nuxt generate` ile bütün sayfalar önceden üretilir (≈450 rota) |
+| Auth + Firestore | Firebase | Kurallar ve indeksler `firebase deploy` ile yüklenir |
+| Express API | Render (ücretsiz web servisi) | `render.yaml`; arama, filtre, "daha fazla ürün" buraya istek atar |
+
+Canlıda SSR sayfaları önceden üretilmiş HTML olarak sunulur. Gerçek SSR, yerelde `npm run build` sonrası `node .output/server/index.mjs` ile çalışır. Statik sitede `?sirala=`, `?q=` gibi parametrelerle doğrudan açılan sayfaların verisi tarayıcıda yeniden çekilir (`utils/staticRefresh.ts`).
+
+**Bir kerelik kurulum**
+
+1. **Firebase konsolu:**
+   - Yeni bir proje oluştur (Spark planı yeterli).
+   - **Authentication → E-posta/Şifre** girişini aç.
+   - **Firestore**'u oluştur (bölge: `europe-west1`).
+   - Proje ayarlarından bir **Web uygulaması** ekle.
+2. **Render:** GitHub deposunu bağla ve **New → Blueprint** ile `render.yaml`'ı seç. Bu adım için deponun GitHub'da olması gerekir. Servis açılınca `CORS_ORIGIN` değişkenine Hosting adresini yaz, örneğin `https://<proje>.web.app,https://<proje>.firebaseapp.com`.
+3. **`.env.production`:** `.env.production.example` dosyasını bu adla kopyala. Firebase web yapılandırmasını ve Render API adresini (`https://...onrender.com/api`) yaz.
+4. **Firebase CLI'ya giriş ve proje seçimi:**
+
+```bash
+npx firebase login
+```
+
+```bash
+npx firebase use --add
+```
+
+**Her yayında**
+
+```bash
+npm run deploy
+```
+
+Bu komut sırasıyla şunları yapar:
+- API'yi yerelde başlatıp siteyi üretim ayarlarıyla derler (`generate:prod`).
+- Firestore kurallarını, indeksleri ve siteyi yükler.
+
+Yalnız kuralları güncellemek için `npm run deploy:rules` yeterli.
+
+Render'ın ücretsiz servisi 15 dakika boşta kalınca uyur; ilk istek 30–50 sn gecikebilir. Demo öncesi API adresini (`/api/health`) bir kez açmak yeterli.
+
 ## Klasör yapısı
 
 ```
