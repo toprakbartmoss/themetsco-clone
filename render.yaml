@@ -1,0 +1,18 @@
+# Render Blueprint: Express katalog API'si (Firebase Spark planında Cloud Functions olmadığı için)
+# Render panelinde "New > Blueprint" ile bu repo seçilince servis buradan oluşur.
+services:
+  - type: web
+    name: themetsco-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # postinstall'daki `nuxt prepare` API için gereksiz; --ignore-scripts ile atlanır
+    buildCommand: npm ci --ignore-scripts
+    startCommand: npm run api:start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Firebase Hosting adresin (virgülle birden fazla): https://<proje>.web.app,https://<proje>.firebaseapp.com
+      - key: CORS_ORIGIN
+        sync: false
