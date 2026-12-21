@@ -99,7 +99,9 @@ export const useCartStore = defineStore('cart', () => {
     await persistRemote()
   }
 
+  /** Çıkış yapıldığında: uzak sepetten kop ve ekranı temizle. Misafirken (uid yokken) hiçbir şey yapma. */
   function detachRemote() {
+    if (!uid.value) return
     uid.value = null
     items.value = []
     coupon.value = null
