@@ -43,7 +43,7 @@ function step(dir: 1 | -1) {
 .gal__thumbs { display: flex; gap: 8px; overflow-x: auto; }
 .gal__thumb { width: 64px; padding: 0; background: none; border: 1px solid var(--c-border); opacity: 0.6; }
 .gal__thumb.is-active, .gal__thumb:hover { border-color: var(--c-accent); opacity: 1; }
-.gal__main { position: relative; flex: 1; border: 1px solid var(--c-border); background: var(--c-surface-1); }
+.gal__main { position: relative; flex: 1; border: 1px solid var(--c-border); background: var(--c-surface-2); }
 .gal__zoom, .gal__nav {
   position: absolute; display: grid; place-items: center; width: 38px; height: 38px;
   background: var(--c-bg); border: 1px solid var(--c-border); color: var(--c-text);
@@ -56,7 +56,9 @@ function step(dir: 1 | -1) {
 @media (min-width: 1200px) {
   .gal { flex-direction: row; align-items: flex-start; }
   .gal__thumbs { flex-direction: column; overflow: visible; }
-  .gal__thumb { width: 72px; }
+  .gal__thumb { width: 76px; }
   .gal__nav { display: none; }
+  /* görsel ekrana sığsın: genişlik, yüksekliği (100vh - başlıklar) olacak şekilde sınırlanır */
+  .gal__main { flex: 0 1 auto; width: min(100%, calc((100vh - 190px) * 0.8)); margin-inline: auto; }
 }
 </style>

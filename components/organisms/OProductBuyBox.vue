@@ -4,7 +4,6 @@ import type { Product, Size } from '~/types'
 const props = defineProps<{ product: Product }>()
 
 const { add } = useCart()
-const { isFavorite, toggle } = useFavorites()
 const ui = useUiStore()
 const router = useRouter()
 
@@ -50,65 +49,55 @@ function buyNow() {
       <BaseTag v-for="t in product.tags" :key="t">{{ t }}</BaseTag>
     </div>
 
-    <div class="bb__price panel">
-      <ProductPrice :price="product.price" :old-price="product.oldPrice" show-vat size="lg" />
-      <a href="#yorumlar" class="bb__rating"><RatingStars :value="product.rating" show-value /> ({{ product.reviewCount }})</a>
+    <!-- ad + fiyat kutusu (hedef: .product-detail-title-box) -->
+    <div class="bb__box panel">
+      <p class="bb__name">{{ product.name }}</p>
+      <div class="bb__price-row">
+        <ProductPrice :price="product.price" :old-price="product.oldPrice" size="lg" />
+        <span class="bb__vat">KDV DAHİL</span>
+      </div>
+      <a href="#yorumlar" class="bb__rating"><RatingStars :value="product.rating" /> {{ product.rating.toFixed(1) }} ({{ product.reviewCount }} değerlendirme)</a>
     </div>
 
-    <div class="bb__row panel">
+    <!-- beden / renk / aksiyonlar tek panelde (hedef: .product-detail-purchase) -->
+    <div class="bb__box bb__purchase panel">
       <div class="bb__size-head">
         <SizeSelector v-model="size" :sizes="product.sizes" :disabled-sizes="outOfStock" />
-        <QuantitySelector v-model="quantity" :min="1" :max="Math.min(10, stock ?? 10)" />
+        <QuantitySelector v-model="quantity" class="bb__qty" :min="1" :max="Math.min(10, stock ?? 10)" />
       </div>
       <p v-if="sizeError" class="bb__error" role="alert">Lütfen beden seçin.</p>
       <p v-else-if="stock !== null && stock <= 5" class="bb__stock">Son {{ stock }} ürün!</p>
-    </div>
 
-    <div class="bb__row panel">
       <ColorSelector v-model="color" :colors="product.colors" label="RENK" />
-    </div>
 
-    <BaseButton variant="secondary" block @click="ui.openSizeChart(product.type)">BEDEN TABLOSU</BaseButton>
+      <BaseButton variant="outline" block size="sm" @click="ui.openSizeChart(product.type)">BEDEN TABLOSU</BaseButton>
 
-    <div class="bb__actions">
-      <BaseButton size="lg" @click="addToCart">
-        SEPETE EKLE <template #icon><BaseIcon name="cart" :size="18" /></template>
-      </BaseButton>
-      <BaseButton size="lg" variant="outline" @click="buyNow">HEMEN SATIN AL</BaseButton>
-      <ClientOnly>
-        <BaseButton
-          size="lg"
-          variant="secondary"
-          :label="isFavorite(product.id) ? 'İstek listesinden çıkar' : 'İstek listesine ekle'"
-          @click="toggle(product.id)"
-        >
-          <template #icon><BaseIcon :name="isFavorite(product.id) ? 'heart-filled' : 'heart'" :size="20" /></template>
+      <div class="bb__actions">
+        <BaseButton size="lg" icon-end @click="addToCart">
+          SEPETE EKLE <template #icon><BaseIcon name="arrow-right" :size="18" /></template>
         </BaseButton>
-      </ClientOnly>
+        <BaseButton size="lg" variant="secondary" @click="buyNow">HEMEN SATIN AL</BaseButton>
+      </div>
     </div>
-
-    <ul class="bb__perks">
-      <li><BaseIcon name="package" :size="18" /> Siparişe özel üretim, 5–7 iş gününde kargoda</li>
-      <li><BaseIcon name="truck" :size="18" /> {{ formatPrice(FREE_SHIPPING_THRESHOLD) }} üzeri ücretsiz kargo</li>
-      <li><BaseIcon name="shield" :size="18" /> Kartla güvenli ödeme, taksit seçenekleri</li>
-    </ul>
   </div>
 </template>
 
 <style scoped>
-.bb { display: flex; flex-direction: column; gap: 10px; }
+.bb { display: flex; flex-direction: column; gap: var(--gap); }
 .bb__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.bb__price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
-.bb__rating { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--c-text-muted); }
-.bb__row { padding: 14px 16px; }
-.bb__size-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.bb__error { margin-top: 8px; color: var(--c-danger); font-size: var(--fs-sm); }
-.bb__stock { margin-top: 8px; color: var(--c-accent); font-size: var(--fs-sm); font-weight: 600; }
-.bb__actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
-.bb__perks { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px dashed var(--c-border); font-size: var(--fs-sm); color: var(--c-text-muted); }
-.bb__perks li { display: flex; align-items: center; gap: 10px; }
-@media (max-width: 767px) {
-  .bb__actions { grid-template-columns: 1fr auto; }
-  .bb__actions > :first-child { grid-column: 1 / -1; }
+.bb__box { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.bb__name { font-size: 1.25rem; font-weight: 500; text-transform: uppercase; line-height: 1.25; }
+.bb__price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.bb__vat { font-size: var(--fs-xs); color: var(--c-text-muted); letter-spacing: var(--ls-caps); }
+.bb__rating { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--c-text-muted); }
+.bb__rating:hover { color: var(--c-text); }
+.bb__purchase { gap: 12px; }
+.bb__size-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.bb__size-head > :first-child { flex: 1; }
+.bb__error { color: var(--c-danger); font-size: var(--fs-sm); }
+.bb__stock { color: var(--c-accent); font-size: var(--fs-sm); font-weight: 600; }
+.bb__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+@media (min-width: 1200px) {
+  .bb__name { font-size: 1.4375rem; }
 }
 </style>

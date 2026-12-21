@@ -18,8 +18,8 @@ const { data: related, status: relatedStatus } = useAsyncData(
   { watch: [slug], lazy: true },
 )
 
-const catalog = useCatalogStore()
-const typeName = computed(() => (product.value && catalog.categoryBySlug(product.value.type)?.name) || 'ÜRÜNLER')
+const { isFavorite, toggle } = useFavorites()
+const descOpen = ref(false)
 
 async function share() {
   const url = window.location.href
@@ -72,26 +72,32 @@ useHead(() => ({
       <PageTitleBar :title="product.name" show-back @back="router.back()">
         <template #actions>
           <button type="button" class="pd__icon" aria-label="Paylaş" @click="share"><BaseIcon name="share" :size="18" /></button>
+          <ClientOnly>
+            <button
+              type="button"
+              class="pd__icon"
+              :class="{ 'is-on': isFavorite(product.id) }"
+              :aria-pressed="isFavorite(product.id)"
+              :aria-label="isFavorite(product.id) ? 'İstek listesinden çıkar' : 'İstek listesine ekle'"
+              @click="toggle(product.id)"
+            >
+              <BaseIcon :name="isFavorite(product.id) ? 'heart-filled' : 'heart'" :size="18" />
+            </button>
+          </ClientOnly>
         </template>
       </PageTitleBar>
 
-      <Breadcrumb
-        :items="[
-          { label: 'Ana sayfa', to: '/' },
-          { label: displayCase(typeName), to: `/koleksiyon/${product.type}` },
-          { label: displayCase(product.name) },
-        ]"
-      />
 
       <div class="pd__grid">
         <OProductGallery :images="product.images" />
         <div class="pd__side">
-          <h1 class="sr-only">{{ product.name }}</h1>
           <OProductBuyBox :product="product" />
+          <section class="pd__desc panel">
+            <h2 class="pd__desc-title"><SectionMarker /> AÇIKLAMA</h2>
+            <p class="pd__text" :class="{ 'is-clamped': !descOpen }">{{ product.description }}</p>
+            <button type="button" class="pd__more" :aria-expanded="descOpen" @click="descOpen = !descOpen">{{ descOpen ? 'DAHA AZ GÖSTER' : 'DEVAMINI OKU' }}</button>
+          </section>
           <div class="pd__acc">
-            <AccordionItem title="AÇIKLAMA" default-open>
-              <p class="pd__text">{{ product.description }}</p>
-            </AccordionItem>
             <AccordionItem title="ÜRÜN DETAYLARI">
               <ul class="pd__details">
                 <li>Ürün kodu: {{ product.code }}</li>
@@ -124,17 +130,23 @@ useHead(() => ({
 </template>
 
 <style scoped>
-.pd { display: flex; flex-direction: column; gap: 16px; }
-.pd__icon { display: grid; place-items: center; width: 38px; height: 38px; background: none; border: 1px solid var(--c-border); color: var(--c-text); }
-.pd__icon:hover { color: var(--c-accent); border-color: var(--c-accent); }
-.pd__grid { display: grid; gap: 16px; }
-.pd__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.pd__acc { display: flex; flex-direction: column; gap: 8px; }
+.pd { display: flex; flex-direction: column; gap: var(--gap); }
+.pd__icon { display: grid; place-items: center; background: var(--c-surface-1); border: 1px solid var(--c-border); color: var(--c-text); }
+.pd__icon:hover, .pd__icon.is-on { color: var(--c-accent); border-color: var(--c-accent); }
+.pd__grid { display: grid; gap: var(--gap); }
+.pd__side { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.pd__acc { display: flex; flex-direction: column; gap: var(--gap); }
+.pd__desc { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.pd__desc-title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); letter-spacing: var(--ls-caps); }
+.pd__text.is-clamped { display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.pd__more { align-self: flex-start; padding: 0; background: none; border: 0; border-bottom: 1px solid currentColor; color: var(--c-text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--ls-caps); }
+.pd__more:hover { color: var(--c-accent); }
 .pd__text { color: var(--c-text-muted); font-size: var(--fs-sm); line-height: 1.7; }
 .pd__text a { color: var(--c-accent); text-decoration: underline; }
 .pd__details { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm); color: var(--c-text-muted); list-style: square; padding-left: 1.2em; }
 @media (min-width: 1200px) {
-  .pd__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  /* hedef: galeri ~2/3, bilgi sütunu ~1/3 */
+  .pd__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
   .pd__side { position: sticky; top: calc(var(--header-h) + 16px); }
 }
 </style>
