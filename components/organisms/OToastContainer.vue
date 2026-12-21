@@ -12,13 +12,13 @@ const ui = useUiStore()
 
 <style scoped>
 .toasts {
-  position: fixed; z-index: var(--z-toast); left: 16px; right: 16px; bottom: 16px;
+  position: fixed; z-index: var(--z-toast); left: 16px; right: 16px; top: calc(var(--header-h) + 8px);
   display: flex; flex-direction: column; gap: 8px; pointer-events: none;
 }
 .toasts > * { pointer-events: auto; }
 .toast-enter-active, .toast-leave-active { transition: opacity 0.2s var(--ease), transform 0.2s var(--ease); }
-.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(10px); }
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(-10px); }
 @media (min-width: 768px) {
-  .toasts { left: auto; width: 380px; top: calc(var(--header-h) + 16px); bottom: auto; }
+  .toasts { left: auto; width: 380px; top: calc(var(--header-h) + 16px); }
 }
 </style>
