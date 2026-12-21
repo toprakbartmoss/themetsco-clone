@@ -32,3 +32,8 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
 - **Çıktı:** `OInfoArticle` organism'i (5 adlandırılmış bilgi sayfası ve `[slug]` onu kullanır), SSS (FAQPage JSON-LD), etkileşimli beden rehberi (`utils/sizeRecommender.ts` + 6 Vitest testi), iletişim (kurgusal satıcı bilgisi), rehber liste/detay (Article JSON-LD), `error.vue` ve `[...slug].vue`.
 - **Değerlendirme:** `nuxt typecheck`, eslint ve vitest temiz. Dev sunucuda tüm rotalar 200, bilinmeyen bilgi/rehber/genel yollar 404 döndü; 404 sayfası HTML isteğinde (Accept: text/html) tasarımla geliyor.
 - **Notlar:** Öneri eşikleri (kilo basamakları, boy ±1 beden) sezgisel; gerçek ölçü verisine dayanmıyor. Tarayıcıda görsel kontrol yapılmadı.
+
+## 6. 21.12.2026 — Claude Code alt ajanı (Sonnet) — Listeleme sayfaları (seri, arama, yeni gelenler, kampanya)
+- **İstem:** "seri/index, seri/[slug], arama, yeni-gelenler, kampanyalar, kampanya/[slug] sayfalarını `useProductList` ve mevcut organism'lerle yaz; SSR'de ilk render tam gelsin."
+- **Çıktı:** 6 sayfa + `OCampaignCard` organism'i. Arama `/search` ucunu `useProductList` ile kullanır (`q` yoksa ürün isteği hata verir, sayfa boş durumu gösterir). Kampanya sayfası `/campaigns/:slug` yanıtı (`{ campaign, products }`) kompozable'a uymadığından sayfa içinde küçük bir `useAsyncData` + "daha fazla" ile yazıldı. Bilinmeyen seri/kampanya 404 döner.
+- **Değerlendirme:** `nuxt typecheck` ve eslint temiz; curl ile tüm rotalarda beklenen durum kodu, `<title>` ve SSR'de ürün kartları doğrulandı. Tarayıcıda görsel kontrol yapılmadı; kupon kopyalama (clipboard) elle denenmedi.
