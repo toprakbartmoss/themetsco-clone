@@ -195,8 +195,8 @@ routeRules: {
 
 İsimlendirme: `components/atoms/BaseButton.vue` → Nuxt'ta `<AtomsBaseButton>` otomatik isim yerine `nuxt.config` `components: [{ path: '~/components', pathPrefix: false }]` ile `<BaseButton>`. Organism'ler `The*` / bölüm adı.
 
-**Atoms (19, ≥15)** — store/API yok, başka bileşen import etmez:
-`BaseButton` (primary=yeşil, secondary=koyu çerçeveli, ghost, icon) · `BaseIcon` · `BaseInput` · `BaseTextarea` · `BaseSelect` · `BaseCheckbox` · `BaseRadio` · `BaseBadge` (YENİ, -32%) · `BaseTag` (koleksiyon etiketi) · `PriceText` · `RatingStars` · `BaseSpinner` · `BaseSkeleton` · `BaseLogo` · `SizeChip` · `ColorSwatch` · `CountBubble` (sepet sayısı) · `SectionMarker` (başlık önündeki yeşil kare) · `BaseImage` (lazy + boyut)
+**Atoms (18, ≥15)** — store/API yok, başka bileşen import etmez:
+`BaseButton` (primary=yeşil, secondary=koyu çerçeveli, ghost, icon) · `BaseIcon` · `BaseInput` · `BaseTextarea` · `BaseSelect` · `BaseCheckbox` · `BaseRadio` · `BaseBadge` (YENİ, -32%) · `BaseTag` (koleksiyon etiketi) · `PriceText` · `RatingStars` · `BaseSpinner` · `BaseSkeleton` · `BaseLogo` · `SizeChip` · `CountBubble` (sepet sayısı) · `SectionMarker` (başlık önündeki yeşil kare) · `BaseImage` (lazy + boyut)
 
 **Molecules (20, ≥12)** — yalnız props/emits:
 `SearchInput` · `FormField` (label + input + hata) · `QuantitySelector` · `ProductPrice` (eski + yeni + "KDV DAHİL") · `PageTitleBar` (geri + başlık + sayı + aksiyon slotu; hedef sitedeki breadcrumb karşılığı) · `Breadcrumb` · `SectionHeader` (marker + başlık + "TÜMÜNÜ GÖR" + carousel okları) · `CartLine` · `SizeSelector` · `ColorSelector` · `AccordionItem` · `LoadMore` · `CategoryTile` · `ProductBadges` · `AddressCard` · `OrderRow` · `ReviewItem` · `CheckoutStepper` · `EmptyState` · `ToastItem` · `FilterGroup` · `NavBox` (header kutu butonu)

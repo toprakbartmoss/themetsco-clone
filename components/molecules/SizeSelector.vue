@@ -18,5 +18,5 @@ const uid = useId()
 <style scoped>
 .sel { display: flex; flex-direction: column; gap: 10px; }
 .sel__label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; }
-.sel__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.sel__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 6px; }
 </style>

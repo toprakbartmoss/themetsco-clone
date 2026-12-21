@@ -9,10 +9,21 @@ const uid = useId()
 <template>
   <div class="sel">
     <p :id="`colors-${uid}`" class="sel__label">
-      <SectionMarker />{{ label ?? 'RENK' }}<span v-if="model" class="sel__name">{{ model }}</span>
+      <SectionMarker />{{ label ?? 'RENK' }}
     </p>
     <div class="sel__list" role="group" :aria-labelledby="`colors-${uid}`">
-      <ColorSwatch v-for="c in colors" :key="c.name" :hex="c.hex" :name="c.name" :selected="model === c.name" @click="model = c.name" />
+      <!-- hedef sitede renkler yazılı kutu olarak seçilir; küçük renk karesi ipucu olarak kalır -->
+      <button
+        v-for="c in colors"
+        :key="c.name"
+        type="button"
+        class="sel__chip"
+        :class="{ 'is-on': model === c.name }"
+        :aria-pressed="model === c.name"
+        @click="model = c.name"
+      >
+        <span class="sel__dot" :style="{ backgroundColor: c.hex }" aria-hidden="true" />{{ c.name.toLocaleUpperCase('tr') }}
+      </button>
     </div>
   </div>
 </template>
@@ -20,6 +31,13 @@ const uid = useId()
 <style scoped>
 .sel { display: flex; flex-direction: column; gap: 10px; }
 .sel__label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; }
-.sel__name { margin-left: 4px; font-weight: 500; color: var(--c-text-muted); }
-.sel__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.sel__list { display: flex; flex-wrap: wrap; gap: 6px; }
+.sel__chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 96px; min-height: 44px; padding: 0 14px;
+  background: transparent; border: 1px solid var(--c-border); color: var(--c-text);
+  font-size: var(--fs-sm); font-weight: 600; letter-spacing: var(--ls-caps);
+}
+.sel__chip:hover { border-color: var(--c-accent); }
+.sel__chip.is-on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+.sel__dot { width: 12px; height: 12px; border: 1px solid var(--c-border-strong); }
 </style>
