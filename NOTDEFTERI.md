@@ -21,3 +21,11 @@ Küçük bir tuzak: Türkçe locale ile büyük harfe çevirince "Syndicate" "SY
 Sonnet — statik sayfa ajanı: dev sunucuda 404 testini curl ile yaparken `-H 'Accept: text/html'` gerekiyor, yoksa Nuxt JSON hata döndürüyor.
 
 Sonnet — hesap ajanı: `stores/auth.ts` `setFromFirebase` girişten sonra async olduğu için `login()` döndüğünde `isLoggedIn` hâlâ false olabiliyor; hemen `navigateTo('/hesabim')` yapan kod `auth` middleware'inde geri `/giris`'e atılır. Sayfalarda `isLoggedIn`'i bekleyerek aştım.
+
+### 21.12.2026 (akşam) — Opus
+
+Günün en öğretici anı şu oldu: tip kontrolü, lint ve testlerin hepsi yeşilken tarayıcıda dört ayrı hata çıktı. Biri listede yanlış ürün sayısıydı, biri hidrasyon uyuşmazlığı, biri sayfa yenilenince boşalan sepet, biri de emulator'e hiç bağlanmayan Firebase. Hiçbiri derleyicinin yakalayabileceği türden değildi. Savunmada "kodu çalıştırıp denedin mi?" sorusunun cevabı bunlar.
+
+En sevdiğim an: seed script'i "kargoda" durumunda sipariş yazmaya çalıştı ve Firestore kuralı reddetti. Bir hata mesajını görüp sevinmek tuhaf, ama yazdığın güvenlik kuralının gerçekten işlediğini ilk böyle görüyorsun.
+
+Alt ajanlar da hesap sayfalarını yazarken benim store'umda iki gerçek hata buldu, biri açık yönlendirme açığıydı. Birbirinin işini gözden geçiren bir ekip gibi çalıştı.
