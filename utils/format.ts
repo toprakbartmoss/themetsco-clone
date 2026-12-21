@@ -14,3 +14,14 @@ export function discountPercent(price: number, oldPrice: number | null): number 
   if (!oldPrice || oldPrice <= price) return 0
   return Math.round(((oldPrice - price) / oldPrice) * 100)
 }
+
+/**
+ * "OVERSIZE TİŞÖRT" → "Oversize Tişört". Kategori adları Türkçe ve İngilizce kelime karışık olduğundan
+ * 'tr' yerel ayarı "Oversıze" üretir; İ elle çevrilip İngilizce kurallarla küçültülür.
+ */
+export function displayCase(upper: string): string {
+  return upper
+    .replace(/İ/g, 'i')
+    .toLocaleLowerCase('en')
+    .replace(/(^|\s|\/)(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase('tr'))
+}

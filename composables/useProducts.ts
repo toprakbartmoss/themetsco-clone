@@ -51,29 +51,32 @@ export function routeFromQuery(p: ProductQuery): Record<string, string> {
 export function useProductList(key: string, base: () => ProductQuery, endpoint = '/products') {
   const route = useRoute()
   const { get } = useApi()
-  const query = computed<ProductQuery>(() => ({ ...base(), ...queryFromRoute(route.query) }))
-
-  const items = ref<ProductSummary[]>([])
-  const meta = ref<PageMeta | null>(null)
-  const loadingMore = ref(false)
+  // URL'de olmayan alanlar (undefined) sayfanın sabit filtresini ezmesin
+  const query = computed<ProductQuery>(() => {
+    const fromRoute = Object.fromEntries(
+      Object.entries(queryFromRoute(route.query)).filter(([, v]) => v !== undefined),
+    ) as ProductQuery
+    return { ...base(), ...fromRoute }
+  })
 
   const asyncData = useAsyncData(
     key,
-    async () => {
-      const res = await get<ProductSummary[]>(endpoint, { ...query.value, page: 1 })
-      return res
-    },
+    () => get<ProductSummary[]>(endpoint, { ...query.value, page: 1 }),
     { watch: [query] },
   )
 
-  watch(
-    asyncData.data,
-    (res) => {
-      items.value = res?.data ?? []
-      meta.value = res?.meta ?? null
-    },
-    { immediate: true },
-  )
+  // İlk sayfa asyncData'dan türetilir (SSR'de watch geri çağrıları çalışmaz, computed çalışır);
+  // "Daha fazla" ile gelen sayfalar ayrı tutulur ve filtre değişince sıfırlanır.
+  const extra = ref<ProductSummary[]>([])
+  const extraMeta = ref<PageMeta | null>(null)
+  const loadingMore = ref(false)
+  watch(query, () => {
+    extra.value = []
+    extraMeta.value = null
+  })
+
+  const items = computed(() => [...(asyncData.data.value?.data ?? []), ...extra.value])
+  const meta = computed<PageMeta | null>(() => extraMeta.value ?? asyncData.data.value?.meta ?? null)
 
   const hasMore = computed(() => !!meta.value && meta.value.page < meta.value.totalPages)
 
@@ -82,14 +85,16 @@ export function useProductList(key: string, base: () => ProductQuery, endpoint =
     loadingMore.value = true
     try {
       const res = await get<ProductSummary[]>(endpoint, { ...query.value, page: meta.value.page + 1 })
-      items.value = [...items.value, ...res.data]
-      meta.value = res.meta ?? meta.value
+      extra.value = [...extra.value, ...res.data]
+      extraMeta.value = res.meta ?? extraMeta.value
     } finally {
       loadingMore.value = false
     }
   }
 
   return {
+    /** SSR'de ilk sayfanın gelmesini beklemek için: `await list.ready` */
+    ready: asyncData.then(() => undefined),
     items,
     meta,
     query,
