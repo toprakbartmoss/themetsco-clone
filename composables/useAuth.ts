@@ -25,9 +25,23 @@ export function authErrorMessage(err: unknown): string {
 export function useAuth() {
   const store = useAuthStore()
 
+  /** onAuthStateChanged store'u güncelleyene kadar bekle; sonraki navigateTo auth middleware'ine takılmasın */
+  function untilLoggedIn(uid: string): Promise<void> {
+    if (store.user?.uid === uid) return Promise.resolve()
+    return new Promise((resolve) => {
+      const stop = watch(() => store.user?.uid, (v) => {
+        if (v === uid) {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+
   async function login(email: string, password: string) {
     const { auth } = useFirebase()
-    await signInWithEmailAndPassword(auth, email.trim(), password)
+    const cred = await signInWithEmailAndPassword(auth, email.trim(), password)
+    await untilLoggedIn(cred.user.uid)
   }
 
   async function register(input: { name: string; email: string; password: string }) {
@@ -35,6 +49,7 @@ export function useAuth() {
     const cred = await createUserWithEmailAndPassword(auth, input.email.trim(), input.password)
     await updateProfile(cred.user, { displayName: input.name.trim() })
     await store.createProfile(cred.user.uid, { email: input.email.trim(), displayName: input.name.trim() })
+    await untilLoggedIn(cred.user.uid)
   }
 
   async function resetPassword(email: string) {

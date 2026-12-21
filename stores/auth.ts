@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { User } from 'firebase/auth'
+import { updateProfile, type User } from 'firebase/auth'
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore'
 import type { AppUser } from '~/types'
 
@@ -15,17 +15,21 @@ export const useAuthStore = defineStore('auth', () => {
       ready.value = true
       return
     }
+    // Önce Auth bilgisiyle hemen girişli say (middleware girişten hemen sonra geri sekmesin),
+    // ardından Firestore profilini üzerine yaz.
+    const fallback: AppUser = {
+      uid: fbUser.uid,
+      email: fbUser.email ?? '',
+      displayName: fbUser.displayName ?? '',
+      createdAt: new Date().toISOString(),
+    }
+    if (user.value?.uid !== fbUser.uid) user.value = fallback
+    ready.value = true
+
     const { db } = useFirebase()
     const snap = await getDoc(doc(db, 'users', fbUser.uid))
-    user.value = snap.exists()
-      ? (snap.data() as AppUser)
-      : {
-          uid: fbUser.uid,
-          email: fbUser.email ?? '',
-          displayName: fbUser.displayName ?? '',
-          createdAt: new Date().toISOString(),
-        }
-    ready.value = true
+    // kayıt sırasında createProfile daha önce bitmiş olabilir; boş profille ezme
+    if (snap.exists()) user.value = snap.data() as AppUser
   }
 
   async function createProfile(uid: string, data: Pick<AppUser, 'email' | 'displayName'>) {
@@ -39,6 +43,8 @@ export const useAuthStore = defineStore('auth', () => {
     if (!user.value) return
     const { db } = useFirebase()
     await updateDoc(doc(db, 'users', user.value.uid), { ...data })
+    const { auth } = useFirebase()
+    if (auth.currentUser) await updateProfile(auth.currentUser, { displayName: data.displayName })
     user.value = { ...user.value, ...data }
   }
 
