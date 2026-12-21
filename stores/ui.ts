@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { DrawerName, ModalName, ToastKind, ToastMessage } from '~/types'
+import type { Address, DrawerName, ModalName, ProductTypeSlug, ToastKind, ToastMessage } from '~/types'
 
 /** Modal, çekmece ve bildirimler — aynı anda tek modal ve tek çekmece açık olur */
 export const useUiStore = defineStore('ui', () => {
@@ -9,6 +9,10 @@ export const useUiStore = defineStore('ui', () => {
   const toasts = ref<ToastMessage[]>([])
   /** hızlı önizlemede gösterilecek ürün */
   const quickViewSlug = ref<string | null>(null)
+  /** beden tablosu modalında gösterilecek ürün türü */
+  const sizeChartType = ref<ProductTypeSlug>('oversize-tshirt')
+  /** adres modalında düzenlenen adres (null = yeni adres) */
+  const editingAddress = ref<Address | null>(null)
   let nextToastId = 1
 
   function openModal(name: ModalName) {
@@ -30,6 +34,14 @@ export const useUiStore = defineStore('ui', () => {
   function openQuickView(slug: string) {
     quickViewSlug.value = slug
     openModal('quick-view')
+  }
+  function openSizeChart(type: ProductTypeSlug) {
+    sizeChartType.value = type
+    openModal('size-chart')
+  }
+  function openAddressForm(address: Address | null = null) {
+    editingAddress.value = address
+    openModal('address')
   }
   function setSearch(open: boolean) {
     if (open) {
@@ -54,8 +66,8 @@ export const useUiStore = defineStore('ui', () => {
   }
 
   return {
-    activeModal, activeDrawer, searchOpen, toasts, quickViewSlug,
-    openModal, closeModal, openDrawer, closeDrawer, openQuickView, setSearch, closeAll,
+    activeModal, activeDrawer, searchOpen, toasts, quickViewSlug, sizeChartType, editingAddress,
+    openModal, closeModal, openDrawer, closeDrawer, openQuickView, openSizeChart, openAddressForm, setSearch, closeAll,
     pushToast, dismissToast,
   }
 })
