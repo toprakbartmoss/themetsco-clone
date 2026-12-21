@@ -1,0 +1,44 @@
+/* Tasarım tokenları — değerler hedef sitenin computed style ölçümlerinden (PLAN.md §0.1) */
+:root {
+  --c-bg: #000;
+  --c-surface-1: #070707;
+  --c-surface-2: #101010;
+  --c-surface-3: #050505;
+  --c-accent: #b4ff41;
+  --c-accent-hover: #c8ff70;
+  --c-on-accent: #000;
+  --c-text: #fff;
+  --c-text-muted: rgb(255 255 255 / 60%);
+  --c-text-dim: rgb(255 255 255 / 40%);
+  --c-border: rgb(255 255 255 / 14%);
+  --c-border-strong: rgb(255 255 255 / 28%);
+  --c-danger: #f66;
+  --c-overlay: rgb(0 0 0 / 72%);
+  --c-glow: rgb(110 160 30 / 35%);
+
+  --font: 'Space Grotesk', system-ui, sans-serif;
+  --fs-xs: 0.6875rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.25rem;
+  --ls-caps: 0.06em;
+
+  --radius: 0;
+  --gap: 12px;
+  --container: 1440px;
+  --gutter: 16px;
+  --header-h: 70px;
+
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 24px; }
+}
