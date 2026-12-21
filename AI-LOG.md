@@ -21,7 +21,7 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
 - **Değerlendirme:** `npx nuxt typecheck` ve `npx eslint components` ilk çalıştırmada hatasız geçti. Görsel kontrol henüz yapılmadı, sayfalar bağlanınca tarayıcıda bakılmalı.
 - **Elle düzeltme / sapmalar:** `PageTitleBar`'a geri butonu için `showBack` prop'u eklendi (olay dinleyicisi var mı diye çalışma anında bakılamıyor). `IconName` tipi `BaseIcon.vue` içinden dışa aktarıldı. İkonlar lucide stilinde elle yazıldı.
 
-## 3. 21.12.2026 — Claude Code alt ajanı (Sonnet) — Örnek veri üreticisi ve Express API
+## 4. 21.12.2026 — Claude Code alt ajanı (Sonnet) — Örnek veri üreticisi ve Express API
 - **İstem:** "`server-api/` altında deterministik veri üreticisi, kurgusal içerik, SVG görseller, Express 5 API, tip denetimi ve Vitest testleri yaz; `types/` değişmeyecek."
 - **Çıktı:** `generate-data.ts` (tohumlu mulberry32, `Math.random` yok) 160 ürün, 14 kategori, 10 kurgusal seri, 4 kampanya, 5 banner, 3 kupon, 2 kargo, 4 beden tablosu, menü, 17 bilgi sayfası, 12 SSS, 3 rehber ve 440'a yakın SVG üretir. API'de 25 uç, saf filtre/sıralama/sayfalama (`lib/query.ts`), girdi doğrulama (`lib/parse.ts`) ve `ApiError` biçiminde hata yanıtları var. `tests/api/query.test.ts` 41 test içerir.
 - **Değerlendirme:** `typecheck:api` temiz, testler geçti, uçlar curl ile denendi (filtre+sıralama+sayfa kombinasyonları, 400 ve 404 dahil).
@@ -43,3 +43,37 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
 - **Çıktı:** 3 kimlik doğrulama sayfası ve 8 hesap sayfası (`hesabim.vue` üst rota giriş kartını gösterir). Şifre sıfırlamada `auth/user-not-found` da başarı sayılır; yönlendirme hedefi yalnız site içi yol olabilir.
 - **Değerlendirme:** `nuxt typecheck` ve `eslint pages` temiz; tüm rotalar 200. Tarayıcıda emülatörle denendi: boş gönderimde ilk alana odak ve `aria-invalid`, giriş sonrası `redirect`, sipariş listesi/detayı, adresler, yorumlar, olmayan sipariş boş durumu çalıştı.
 - **Sapma / not:** `hesabim/index.vue` `auth` middleware'i taşımıyor; yoksa `/hesabim` doğrudan `/giris`'e yönlenir ve üst sayfadaki giriş kartı hiç görünmezdi. Girişten hemen sonra profil store'a yerleşene kadar beklenmezse `auth` middleware'i yanlış yönlendiriyordu; sayfalar `isLoggedIn`'i bekliyor. Silme akışları, kayıt ve şifre sıfırlama elle denenmedi.
+
+## 8. 21.12.2026 — Claude Code (Opus 5.5) — Store'lar, composable'lar, organism'ler, layout'lar
+- **İstem:** "PLAN.md §6'daki store/composable/middleware tasarımını uygula; ardından header, mega menü, ürün kartı, mini sepet, modallar ve 5 layout."
+- **Çıktı:** 9 Pinia store, 11 composable, 4 middleware, 2 Firebase eklentisi, 25+ organism, 5 layout.
+- **Değerlendirme:** Tip kontrolü ilk turda 9 hata verdi (route query tipleri, `$firebase` tipinin plugin içinde `unknown` gelmesi). Hepsi düzeltildi. Lint, `delete errors[field]` kullanımına `no-dynamic-delete` hatası verdi, `undefined` atamasına geçildi.
+- **Elle düzeltme:** Form kuralları önce tek tek `export` edildi. `utils/` otomatik import edildiği için `email`, `cvv` gibi isimler global olacaktı. Kurallar tek bir `rules` nesnesinde toplandı.
+
+## 9. 21.12.2026 — Claude Code (Opus 5.5) — Listeleme sayfasında yakalanan iki hata
+- **Belirti 1:** "Oversize Tişört" sayfası 70 yerine 160 ürün gösteriyordu. **Neden:** URL'den gelen `{ type: undefined }` alanı, spread sırasında sayfanın sabit filtresini eziyordu. **Düzeltme:** `undefined` alanlar birleştirmeden önce atılıyor.
+- **Belirti 2:** Tarayıcı konsolunda "Hydration mismatch" vardı. Sunucu boş durum ekranını, istemci ürünleri çiziyordu. **Neden:** Liste, `watch` ile ref'e kopyalanıyordu. SSR'de `watch` geri çağrıları veri geldikten sonra çalışmaz. **Düzeltme:** İlk sayfa `computed` ile türetiliyor, "daha fazla" sayfaları ayrı bir ref'te tutuluyor. Bu ders sonraki ajan istemlerine kural olarak eklendi.
+- **Ders:** Yalnız tip kontrolüne güvenilmez. İki hata da sadece tarayıcıda ve sayı kontrol edilince görüldü.
+
+## 10. 21.12.2026 — Claude Code (Opus 5.5) — Ödeme akışı (önce plan, sonra kod)
+- **Plan:** (1) sepet → (2) `/odeme` üst rotası, middleware zinciri auth → cart-not-empty → checkout-step → (3) adres / kargo / kart adımları → (4) Firestore'a sipariş, sepet sıfırlama, onay sayfası. Kart numarası hiçbir yere gönderilmez, yalnız son 4 hane saklanır.
+- **Tarayıcı testi sırasında bulunan hatalar:**
+  1. Sayfa yenilenince misafir sepeti siliniyordu. İlk `onAuthStateChanged(null)` çağrısı `detachRemote()`'u tetikliyordu. Artık yalnız gerçek çıkışta temizleniyor.
+  2. Emulator'e hiç bağlanılmıyordu. Nuxt, `.env`'deki `"true"` değerini boolean'a çeviriyor, kod ise string ile karşılaştırıyordu.
+  3. Girişli kullanıcı `/odeme/adres`'i doğrudan açınca sepet Firestore'dan gelmeden middleware çalışıyor ve sepeti boş sanıyordu. Sepet store'una `ready` durumu eklendi.
+  4. Seed script'i `kargoda` durumunda sipariş yazmaya çalışınca Firestore kuralı reddetti (`PERMISSION_DENIED`). Bu bir hata değil, kuralın doğru çalıştığının kanıtıydı. Seed kurala uyduruldu.
+- **Sonuç:** Ürün → sepet → kupon → giriş → adres → kargo → ödeme → onay akışı tarayıcıda uçtan uca geçti.
+
+## 11. 21.12.2026 — Claude Code (Opus 5.5) — Alt ajan raporundaki hataların doğrulanması
+- Hesap ajanı mevcut koddaki şu sorunları raporladı. Hepsi kod okunarak doğrulandı ve düzeltildi:
+  - `guest` middleware'i `//evil.com` biçiminde açık yönlendirmeye izin veriyordu. Ortak `safeRedirect` util'i yazıldı ve test edildi.
+  - Girişten hemen sonra `ready=true` iken `user=null` kalabiliyordu.
+  - Kayıt sırasında profil boş adla ezilebiliyordu.
+  - Profil adı güncellemesi Firebase Auth'a yansımıyordu.
+- Ajanın iki sayfaya kopyaladığı 4 sn zaman aşımlı bekleme kaldırıldı. Bekleme `useAuth` içine tek yerde taşındı.
+- **Ders:** Paralel çalışan ajanlar aynı tarayıcı panelini paylaşınca birbirinin testini bozabiliyor. Tarayıcı testleri sıralı yapılmalı.
+
+## 12. 21.12.2026 — Claude Code (Opus 5.5) — Build / generate doğrulaması
+- `npm run build`: başarılı. Tek uyarı, Firebase SDK kaynaklı büyük chunk uyarısı.
+- `npm run generate`: API'yi kendisi başlatıp bekliyor. 413 rota hatasız üretildi.
+- `npx vitest run`: 59 test geçti. `nuxt typecheck` ve `eslint .` temiz.
