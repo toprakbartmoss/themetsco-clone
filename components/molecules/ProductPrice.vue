@@ -24,9 +24,9 @@ const discount = computed(() => (props.oldPrice && props.oldPrice > props.price 
 <style scoped>
 .pp { display: flex; flex-direction: column; gap: 4px; }
 .pp__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-.pp--sm .pp__now { font-size: var(--fs-md); }
-.pp--sm .pp__old { font-size: var(--fs-sm); }
-.pp--lg .pp__now { font-size: var(--fs-xl); }
-.pp--lg .pp__old { font-size: var(--fs-lg); }
+.pp--sm .pp__now { font-size: 1.1875rem; }
+.pp--sm .pp__old { font-size: 0.75rem; font-weight: 400; }
+.pp--lg .pp__now { font-size: 1.5625rem; }
+.pp--lg .pp__old { font-size: 0.9375rem; font-weight: 400; }
 .pp__vat { font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--ls-caps); color: var(--c-text-dim); }
 </style>

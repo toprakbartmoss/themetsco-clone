@@ -69,7 +69,7 @@ function quickAdd() {
 .card__img { position: relative; display: block; }
 .card__img-hover { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s var(--ease); }
 .card:hover .card__img-hover { opacity: 1; }
-.card__badges { position: absolute; top: 8px; left: 8px; }
+.card__badges { position: absolute; top: 10px; left: 10px; }
 .card__fav, .card__quick {
   position: absolute; right: 8px; display: grid; place-items: center; width: 34px; height: 34px;
   background: rgb(0 0 0 / 55%); border: 0; color: var(--c-text);
@@ -80,16 +80,16 @@ function quickAdd() {
 .card:hover .card__quick, .card__quick:focus-visible { opacity: 1; }
 .card__quick:hover { color: var(--c-accent); }
 .card__tags { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
-.card__body { display: flex; flex-direction: column; gap: 10px; padding: 12px; flex: 1; }
+.card__body { display: flex; flex-direction: column; gap: 6px; padding: 10px; flex: 1; border-top: 1px solid var(--c-border); }
 .card__name {
-  font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; line-height: 1.3;
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase; line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em;
 }
 .card__name:hover { color: var(--c-accent); }
 .card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; }
 .card__cart {
-  display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0;
-  background: var(--c-surface-2); border: 1px solid var(--c-border); color: var(--c-text);
+  display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
+  background: transparent; border: 1px solid var(--c-border); color: var(--c-text);
 }
 .card__cart:hover { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
 

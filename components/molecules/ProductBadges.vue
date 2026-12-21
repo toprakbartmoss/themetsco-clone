@@ -10,5 +10,5 @@ withDefaults(defineProps<{ isNew?: boolean; discountPercent?: number }>(), { isN
 </template>
 
 <style scoped>
-.badges { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.badges { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 </style>
