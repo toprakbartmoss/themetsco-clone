@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "demo-themetsco"
-  }
+    "default": "webproje-cd36f",
+    "odev": "webproje-cd36f"
+  },
+  "targets": {},
+  "etags": {}
 }
