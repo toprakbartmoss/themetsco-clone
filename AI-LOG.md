@@ -95,3 +95,18 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
   - Kategori görsellerine basılı yazı, başlık şeridini tekrarlıyordu; üreticiden kaldırıldı.
   - `displayCase` "Uyaniş" üretiyordu; kelime bazlı yerel ayara geçildi ve test eklendi.
   - Renk seçici değişince `ColorSwatch` atomu kullanılmaz kaldı ve silindi.
+
+## 14. 21.12.2026 — Claude Code (Opus 5.5) — Canlı yayın hazırlığı (Firebase Hosting + Render)
+- **İstem:** "Firebase'e nasıl çıkartabilirim?" Ardından: "B yolunu hazırla."
+- **Karar:** Spark (ücretsiz) planda Cloud Functions yok. Site statik olarak Firebase Hosting'e, Express API Render'a gidiyor. Auth ve Firestore Firebase'de kalıyor.
+- **Hazırlık sırasında bulunan hatalar:**
+  1. **`nuxt build` SSR sayfalarını da statikleştiriyordu.** `crawlLinks: true`, SSG sayfalarındaki header/footer linklerini takip edip `/seri`, `/koleksiyon/...` gibi SSR sayfalarını da prerender ediyordu (811 kayıt). Build'de tarama kapatıldı, SSG rotaları açıkça listelendi. Şimdi 44 kayıt üretiliyor ve SSR sayfası yok. Üretim sunucusunda ürün ve sıralı liste sayfalarının sunucuda çizildiği doğrulandı.
+  2. **`nuxt generate` 160 ürünün 144'ünü üretiyordu.** "Daha fazla ürün" bir link değil. Rotalar artık JSON verisinden üretiliyor: 447 rota, 160 ürün.
+  3. **Parametreli doğrudan açılışta eski veri geliyordu.** Statik sitede `?sirala=` veya `?q=` ile açılan sayfa, derlemede gömülen filtresiz veriyi gösteriyordu. `payload.prerenderedAt` varsa veri tarayıcıda yeniden çekiliyor.
+- **Doğrulama:** Firebase Hosting emulator'ü ile gerçek `firebase.json` kuralları denendi:
+  - SSG/SSR sayfaları kendi HTML'iyle dönüyor.
+  - `/hesabim/siparislerim/:id` ve `/siparis-onay/:id` tek sayfa kabuğuna yönleniyor.
+  - Bilinmeyen adres 404 dönüyor.
+  - Sıralama ve arama, doğrudan açılışta doğru sonuç veriyor.
+- **Elle düzeltme:** Bir komut zincirinde ara adım başarısız olunca `render.yaml` hiç yazılmamış; commit sırasında fark edildi ve yeniden oluşturuldu.
+- **Ders:** "Build başarılı" demek, render modlarının istendiği gibi çalıştığı anlamına gelmiyor; build çıktısındaki rota listesi de okunmalı.
