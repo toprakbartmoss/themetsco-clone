@@ -77,3 +77,21 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
 - `npm run build`: başarılı. Tek uyarı, Firebase SDK kaynaklı büyük chunk uyarısı.
 - `npm run generate`: API'yi kendisi başlatıp bekliyor. 413 rota hatasız üretildi.
 - `npx vitest run`: 59 test geçti. `nuxt typecheck` ve `eslint .` temiz.
+
+## 13. 21.12.2026 — Claude Code (Opus 5.5) — Masaüstü görsel ince ayar (ölçerek karşılaştırma)
+- **İstem:** "Masaüstü görsel ince ayarla devam et."
+- **Yöntem:** Tarayıcı bölmesi dar olduğu için ekran görüntüleri küçük çıkıyordu. Hedef sitede ve bizde aynı öğelerin boyut, konum, yazı boyutu ve kenarlıkları 1366px genişlikte JS ile ölçüldü (`getBoundingClientRect` + `getComputedStyle`; hedef site shadow DOM kullandığı için ağaç elle gezildi). Sonra sayılar karşılaştırıldı.
+- **Bulunan farklar ve sonuç (hedef → bizim, düzeltmeden sonra):**
+  - Kenar boşluğu 16 → 24 (16 yapıldı). Kutular arası 10 → 12–40 (10 yapıldı).
+  - Logo, kart sütunu genişliğinde bir kutu: 322×50 (aynı). Nav kutuları 123×50 (aynı). İkonlar 80×48 (aynı).
+  - Bölüm başlığı kenarlıklı kutu, 64 px, 32 px yazı; yanında sütun genişliğinde "TÜMÜNÜ GÖR" kutusu (eklendi).
+  - Kategori ızgarası 3 sütun, 433×541 kutu, görsele oturan başlık şeridi (5 sütundan 3'e indi).
+  - Kart 322×509 → 322×510. İç boşluk 10, ad 14,6 px, fiyat 19 px, sepet butonu 44×44.
+  - Listeleme başlık barı 54 px; FİLTRE butonu sütun genişliğinde.
+  - Ürün detay: breadcrumb yok, favori başlık barında, ad/fiyat ve satın alma ayrı panellerde, renk seçimi yazılı kutu, görsel ekrana sığıyor.
+  - Footer kutulu; hızlı erişim kutuları ve üstünde yeşil takip paneli var.
+- **Yan bulgular:**
+  - Tablette ikonlar logonun yanına yığılıyordu: `nav + icons` margin kuralı nav gizliyken de geçerliydi.
+  - Kategori görsellerine basılı yazı, başlık şeridini tekrarlıyordu; üreticiden kaldırıldı.
+  - `displayCase` "Uyaniş" üretiyordu; kelime bazlı yerel ayara geçildi ve test eklendi.
+  - Renk seçici değişince `ColorSwatch` atomu kullanılmaz kaldı ve silindi.
