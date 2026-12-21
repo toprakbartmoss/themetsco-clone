@@ -69,7 +69,6 @@ watch(() => route.fullPath, () => {
 .header__nav { display: none; flex: 1; gap: var(--gap); height: 100%; }
 .header__nav > * { flex: 1; justify-content: center; height: 100%; }
 .header__icons { display: flex; align-items: center; margin-left: auto; height: 100%; }
-.header__nav + .header__icons { margin-left: 0; }
 .header__icon {
   position: relative; display: grid; place-items: center;
   width: 44px; height: 48px; background: none; border: 0; color: var(--c-text);
