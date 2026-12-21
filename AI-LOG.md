@@ -20,3 +20,9 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
 - **Çıktı:** 19 atom, 24 molecule (ModalShell ve DrawerShell dahil: Teleport, ESC, dış tıklama, scroll kilidi, odak tuzağı ve odağı geri verme).
 - **Değerlendirme:** `npx nuxt typecheck` ve `npx eslint components` ilk çalıştırmada hatasız geçti. Görsel kontrol henüz yapılmadı, sayfalar bağlanınca tarayıcıda bakılmalı.
 - **Elle düzeltme / sapmalar:** `PageTitleBar`'a geri butonu için `showBack` prop'u eklendi (olay dinleyicisi var mı diye çalışma anında bakılamıyor). `IconName` tipi `BaseIcon.vue` içinden dışa aktarıldı. İkonlar lucide stilinde elle yazıldı.
+
+## 3. 21.12.2026 — Claude Code alt ajanı (Sonnet) — Örnek veri üreticisi ve Express API
+- **İstem:** "`server-api/` altında deterministik veri üreticisi, kurgusal içerik, SVG görseller, Express 5 API, tip denetimi ve Vitest testleri yaz; `types/` değişmeyecek."
+- **Çıktı:** `generate-data.ts` (tohumlu mulberry32, `Math.random` yok) 160 ürün, 14 kategori, 10 kurgusal seri, 4 kampanya, 5 banner, 3 kupon, 2 kargo, 4 beden tablosu, menü, 17 bilgi sayfası, 12 SSS, 3 rehber ve 440'a yakın SVG üretir. API'de 25 uç, saf filtre/sıralama/sayfalama (`lib/query.ts`), girdi doğrulama (`lib/parse.ts`) ve `ApiError` biçiminde hata yanıtları var. `tests/api/query.test.ts` 41 test içerir.
+- **Değerlendirme:** `typecheck:api` temiz, testler geçti, uçlar curl ile denendi (filtre+sıralama+sayfa kombinasyonları, 400 ve 404 dahil).
+- **Test sonrası düzeltmeler:** (1) Seri adları `toLocaleUpperCase('tr')` ile büyütülünce "SYNDICATE" "SYNDİCATE" oldu; İngilizce seri adları için düz `toUpperCase()` kullanıldı. (2) Arama "tisort" yazımını "TİŞÖRT" ile eşlemiyordu; Türkçe küçük harfe ek olarak aksan katlama (`fold`) eklendi. (3) Ürün SVG'leri ImageMagick'te çizgi ve konturları göstermedi; tarayıcıda doğru göründüğü doğrulandı, sorun yalnız dönüştürücüdeydi.
