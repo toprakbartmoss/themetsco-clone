@@ -4,7 +4,10 @@ import { HttpError, notFound, toApiError } from './lib/errors'
 import { apiRouter } from './routes'
 
 const app = express()
-app.use(cors())
+// Yayında yalnız sitenin adresine izin ver (CORS_ORIGIN="https://a.web.app,https://b.firebaseapp.com").
+// Tanımlı değilse (yerel geliştirme) her kaynağa açık.
+const allowed = process.env.CORS_ORIGIN?.split(',').map(o => o.trim()).filter(Boolean)
+app.use(cors(allowed?.length ? { origin: allowed } : undefined))
 app.use(express.json())
 app.use('/api', apiRouter)
 
