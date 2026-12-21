@@ -28,7 +28,7 @@ usePageSeo(() => ({
 </template>
 
 <style scoped>
-.camp { display: flex; flex-direction: column; gap: 16px; }
+.camp { display: flex; flex-direction: column; gap: var(--gap); }
 .camp__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); list-style: none; padding: 0; margin: 0; }
 @media (min-width: 768px) { .camp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .camp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

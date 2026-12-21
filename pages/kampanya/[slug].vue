@@ -143,7 +143,7 @@ usePageSeo(() => ({
 .cp__coupon { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border: 1px dashed var(--c-accent); background: var(--c-surface-1); }
 .cp__code { font-size: var(--fs-md); font-weight: 700; letter-spacing: var(--ls-caps); color: var(--c-accent); }
 .cp__end { font-size: var(--fs-sm); color: var(--c-text-muted); }
-.cp__list { display: flex; flex-direction: column; gap: 16px; }
+.cp__list { display: flex; flex-direction: column; gap: var(--gap); }
 .cp__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .cp__sort { display: flex; align-items: center; gap: 10px; }
 .cp__sort-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-caps); color: var(--c-text-muted); }
