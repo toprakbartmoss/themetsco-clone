@@ -1,0 +1,26 @@
+[
+  {
+    "id": "standart",
+    "carrier": "DHL",
+    "label": "Standart Kargo",
+    "description": "3.500 TL ve üzeri siparişlerde ücretsiz",
+    "price": 129,
+    "freeOver": 3500,
+    "etaDays": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "hizli",
+    "carrier": "Sürat Kargo",
+    "label": "Hızlı Kargo",
+    "description": "Ücretsiz kargo kapsamı dışındadır",
+    "price": 199,
+    "freeOver": null,
+    "etaDays": [
+      1,
+      2
+    ]
+  }
+]

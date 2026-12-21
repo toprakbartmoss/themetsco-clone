@@ -1,0 +1,114 @@
+[
+  {
+    "id": "cat-01",
+    "slug": "oversize-tshirt",
+    "name": "OVERSIZE TİŞÖRT",
+    "kind": "type",
+    "description": "Tüm oversize tişört modelleri: bol kesimli, düşük omuzlu tişört.",
+    "image": "/img/categories/oversize-tshirt.svg"
+  },
+  {
+    "id": "cat-02",
+    "slug": "oversize-hoodie",
+    "name": "OVERSIZE HOODIE",
+    "kind": "type",
+    "description": "Tüm oversize hoodie modelleri: kapüşonlu, kangru cepli, içi şardonlu hoodie.",
+    "image": "/img/categories/oversize-hoodie.svg"
+  },
+  {
+    "id": "cat-03",
+    "slug": "sweatpant-jogger",
+    "name": "EŞOFMAN",
+    "kind": "type",
+    "description": "Tüm jogger eşofman modelleri: lastikli belli, paçası manşetli jogger eşofman altı.",
+    "image": "/img/categories/sweatpant-jogger.svg"
+  },
+  {
+    "id": "cat-04",
+    "slug": "short",
+    "name": "ŞORT",
+    "kind": "type",
+    "description": "Tüm şort modelleri: diz üstü boyda rahat şort.",
+    "image": "/img/categories/short.svg"
+  },
+  {
+    "id": "cat-05",
+    "slug": "anime",
+    "name": "ANIME",
+    "kind": "theme",
+    "description": "Animasyon dünyasından esinlenen kurgusal pilotlar, uzay gemileri ve gökyüzü sahneleri.",
+    "image": "/img/categories/anime.svg"
+  },
+  {
+    "id": "cat-06",
+    "slug": "film-dizi",
+    "name": "FİLM / DİZİ",
+    "kind": "theme",
+    "description": "Sinema ve dizi atmosferini yansıtan özgün sahne ve karakter baskıları.",
+    "image": "/img/categories/film-dizi.svg"
+  },
+  {
+    "id": "cat-07",
+    "slug": "gaming",
+    "name": "GAMING",
+    "kind": "theme",
+    "description": "Piksel sanatı ve oyun estetiğiyle tasarlanmış, oyuncular için giyim.",
+    "image": "/img/categories/gaming.svg"
+  },
+  {
+    "id": "cat-08",
+    "slug": "comics",
+    "name": "COMICS",
+    "kind": "theme",
+    "description": "Çizgi roman kareleri, gürültü efektleri ve süper kahraman havasında tasarımlar.",
+    "image": "/img/categories/comics.svg"
+  },
+  {
+    "id": "cat-09",
+    "slug": "dark-art",
+    "name": "DARK ART",
+    "kind": "theme",
+    "description": "Karanlık estetik, gotik çizgiler ve gizemli semboller.",
+    "image": "/img/categories/dark-art.svg"
+  },
+  {
+    "id": "cat-10",
+    "slug": "japanese-art",
+    "name": "JAPANESE ART",
+    "kind": "theme",
+    "description": "Geleneksel Japon sanatından ilham alan dalgalar, maskeler ve mürekkep dokuları.",
+    "image": "/img/categories/japanese-art.svg"
+  },
+  {
+    "id": "cat-11",
+    "slug": "tokio-riders-club",
+    "name": "TOKIO RIDERS CLUB",
+    "kind": "theme",
+    "description": "Gece sürüşleri, motor kulüpleri ve neon şehir ışıkları teması.",
+    "image": "/img/categories/tokio-riders-club.svg"
+  },
+  {
+    "id": "cat-12",
+    "slug": "car-merch",
+    "name": "CAR MERCH",
+    "kind": "theme",
+    "description": "Otomobil kültürü, garaj estetiği ve yarış pisti grafikleri.",
+    "image": "/img/categories/car-merch.svg"
+  },
+  {
+    "id": "cat-13",
+    "slug": "metal",
+    "name": "METAL GRUPLARI",
+    "kind": "theme",
+    "description": "Ağır müzik kültüründen esinlenen, sert çizgili kurgusal grup logoları.",
+    "image": "/img/categories/metal.svg"
+  },
+  {
+    "id": "cat-14",
+    "slug": "diger",
+    "name": "DİĞER",
+    "kind": "theme",
+    "description": "Hiçbir kalıba sığmayan özgün, soyut ve deneysel baskılar.",
+    "image": "/img/categories/diger.svg"
+  }
+]

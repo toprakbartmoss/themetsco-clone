@@ -1,0 +1,118 @@
+[
+  {
+    "label": "KATEGORİLER",
+    "children": [
+      {
+        "label": "ÜRÜN TÜRÜ",
+        "children": [
+          {
+            "label": "OVERSIZE TİŞÖRT",
+            "href": "/koleksiyon/oversize-tshirt"
+          },
+          {
+            "label": "OVERSIZE HOODIE",
+            "href": "/koleksiyon/oversize-hoodie"
+          },
+          {
+            "label": "EŞOFMAN",
+            "href": "/koleksiyon/sweatpant-jogger"
+          },
+          {
+            "label": "ŞORT",
+            "href": "/koleksiyon/short"
+          }
+        ]
+      },
+      {
+        "label": "TEMALAR",
+        "children": [
+          {
+            "label": "ANIME",
+            "href": "/koleksiyon/anime"
+          },
+          {
+            "label": "FİLM / DİZİ",
+            "href": "/koleksiyon/film-dizi"
+          },
+          {
+            "label": "GAMING",
+            "href": "/koleksiyon/gaming"
+          },
+          {
+            "label": "COMICS",
+            "href": "/koleksiyon/comics"
+          },
+          {
+            "label": "DARK ART",
+            "href": "/koleksiyon/dark-art"
+          },
+          {
+            "label": "JAPANESE ART",
+            "href": "/koleksiyon/japanese-art"
+          },
+          {
+            "label": "TOKIO RIDERS CLUB",
+            "href": "/koleksiyon/tokio-riders-club"
+          },
+          {
+            "label": "CAR MERCH",
+            "href": "/koleksiyon/car-merch"
+          },
+          {
+            "label": "METAL GRUPLARI",
+            "href": "/koleksiyon/metal"
+          },
+          {
+            "label": "DİĞER",
+            "href": "/koleksiyon/diger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "KOLEKSİYONLAR",
+    "children": [
+      {
+        "label": "VOID PILOT",
+        "href": "/seri/void-pilot"
+      },
+      {
+        "label": "NEON RONIN",
+        "href": "/seri/neon-ronin"
+      },
+      {
+        "label": "MIDNIGHT COURIER",
+        "href": "/seri/midnight-courier"
+      },
+      {
+        "label": "PIXEL WARDEN",
+        "href": "/seri/pixel-warden"
+      },
+      {
+        "label": "CAPTAIN STATIC",
+        "href": "/seri/captain-static"
+      },
+      {
+        "label": "HOLLOW BLOOM",
+        "href": "/seri/hollow-bloom"
+      },
+      {
+        "label": "CHROME KITSUNE",
+        "href": "/seri/chrome-kitsune"
+      },
+      {
+        "label": "REV SYNDICATE",
+        "href": "/seri/rev-syndicate"
+      },
+      {
+        "label": "IRON REQUIEM",
+        "href": "/seri/iron-requiem"
+      },
+      {
+        "label": "PAPER COMET",
+        "href": "/seri/paper-comet"
+      }
+    ]
+  }
+]

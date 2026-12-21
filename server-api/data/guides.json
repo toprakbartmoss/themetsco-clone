@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "oversize-beden-secimi",
+    "title": "Oversize Giyimde Doğru Beden Nasıl Seçilir?",
+    "excerpt": "Bol kesim parçalarda omuz, boy ve kol ölçüsüne bakarak kendinize en uygun bedeni bulmanın pratik yolu.",
+    "cover": "/img/guides/oversize-beden-secimi.svg",
+    "publishedAt": "2026-10-12T09:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Önce en sevdiğiniz parçayı ölçün",
+        "paragraphs": [
+          "Dolabınızda üzerinizde en rahat duran tişört ya da hoodie’yi düz bir yüzeye serin ve göğüs genişliğini ölçün. Bu değeri ürün sayfasındaki beden tablosuyla karşılaştırın."
+        ]
+      },
+      {
+        "heading": "Oversize ne demek?",
+        "paragraphs": [
+          "Oversize kalıpta omuz çizgisi aşağıya düşer, gövde ve kollar bol kesilir. Bu yüzden normal bedeninizi seçmek çoğu zaman en doğru karardır."
+        ]
+      },
+      {
+        "heading": "Hangi durumda bir beden küçük almalı?",
+        "paragraphs": [
+          "Daha toplu bir görünüm istiyor ve geniş omuzlu değilseniz bir beden küçük seçebilirsiniz. Boyu kısa tutmak isteyenler için de bu yöntem işe yarar."
+        ],
+        "list": [
+          "Boyunuz kısaysa bir beden küçük",
+          "Katmanlı giyecekseniz normal beden",
+          "Çok bol bir görünüm için bir beden büyük"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "baski-bakim-rehberi",
+    "title": "Baskılı Ürünlerin Ömrünü Uzatmanın Yolları",
+    "excerpt": "Yıkama, kurutma ve ütüleme sırasında dikkat edilmesi gereken küçük ayrıntılarla baskınız ilk günkü gibi kalsın.",
+    "cover": "/img/guides/baski-bakim-rehberi.svg",
+    "publishedAt": "2026-11-03T09:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Yıkamadan önce",
+        "paragraphs": [
+          "Ürünü ters çevirin ve fermuar varsa kapatın. Aynı yıkamada kaba dokulu kumaşlarla (jean gibi) birlikte yıkamayın, sürtünme baskıyı yıpratır."
+        ]
+      },
+      {
+        "heading": "Yıkama ve kurutma",
+        "paragraphs": [
+          "30 derecede, hassas veya normal programda yıkayın. Yumuşatıcı ve çamaşır suyu kullanmayın. Kurutma makinesi yerine gölgede ve yatay kurutun."
+        ]
+      },
+      {
+        "heading": "Ütü ve saklama",
+        "paragraphs": [
+          "Baskı bölgesine doğrudan ütü basmayın; ters yüzden düşük ısıda ütüleyin. Saklarken baskılı yüzleri birbirine temas ettirmemeye çalışın."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "siyah-kombin-rehberi",
+    "title": "Siyah Gardırop İçin Kombin Önerileri",
+    "excerpt": "Siyah baskılı parçaları farklı alt ve üst giyimlerle birleştirerek günlük, sokak ve gece kombinleri oluşturun.",
+    "cover": "/img/guides/siyah-kombin-rehberi.svg",
+    "publishedAt": "2026-12-05T09:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Günlük kombin",
+        "paragraphs": [
+          "Siyah oversize tişörtü açık gri bir eşofmanla birleştirin. Beyaz spor ayakkabı kombine sade bir kontrast sağlar."
+        ]
+      },
+      {
+        "heading": "Sokak stili",
+        "paragraphs": [
+          "Hoodie üzerine uzun bir ceket giyerek katmanlı bir görünüm elde edin. Neon yeşil baskılar tek renk giyinildiğinde öne çıkar."
+        ]
+      },
+      {
+        "heading": "Gece için",
+        "paragraphs": [
+          "Siyah jogger ile siyah tişört, gümüş bir zincir veya saatle tamamlandığında şık ama rahat bir görünüm sunar."
+        ]
+      }
+    ]
+  }
+]

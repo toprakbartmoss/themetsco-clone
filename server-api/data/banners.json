@@ -1,0 +1,52 @@
+[
+  {
+    "id": "hero-1",
+    "placement": "home-hero",
+    "title": "VOID PILOT",
+    "subtitle": "Boşluğun ötesinde uçuş: yeni seri yayında",
+    "ctaLabel": "KEŞFET",
+    "ctaHref": "/seri/void-pilot",
+    "image": "/img/banners/hero-1.svg",
+    "order": 1
+  },
+  {
+    "id": "hero-2",
+    "placement": "home-hero",
+    "title": "KIŞ İNDİRİMİ",
+    "subtitle": "Seçili ürünlerde %20’ye varan indirim",
+    "ctaLabel": "FIRSATLARI GÖR",
+    "ctaHref": "/kampanya/kis-indirimi",
+    "image": "/img/banners/hero-2.svg",
+    "order": 2
+  },
+  {
+    "id": "hero-3",
+    "placement": "home-hero",
+    "title": "HOODIE HAFTASI",
+    "subtitle": "Tüm hoodie modellerinde ek indirim",
+    "ctaLabel": "HOODIE’LERİ GÖR",
+    "ctaHref": "/kampanya/hoodie-haftasi",
+    "image": "/img/banners/hero-3.svg",
+    "order": 3
+  },
+  {
+    "id": "hero-4",
+    "placement": "home-hero",
+    "title": "NEON RONIN",
+    "subtitle": "Neon yağmurda tek kılıç",
+    "ctaLabel": "SERİYİ KEŞFET",
+    "ctaHref": "/seri/neon-ronin",
+    "image": "/img/banners/hero-4.svg",
+    "order": 4
+  },
+  {
+    "id": "hero-5",
+    "placement": "home-hero",
+    "title": "OVERSIZE TİŞÖRTLER",
+    "subtitle": "Tüm tişört modelleri 749 TL’den başlayan fiyatlarla",
+    "ctaLabel": "ALIŞVERİŞE BAŞLA",
+    "ctaHref": "/koleksiyon/oversize-tshirt",
+    "image": "/img/banners/hero-5.svg",
+    "order": 5
+  }
+]

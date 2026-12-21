@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Siparişim ne zaman gelir?",
+    "answer": "Ürünler siparişe özel üretildiği için 5–7 iş günü içinde hazırlanır, ardından seçtiğiniz kargo yöntemine göre 1–4 iş günü içinde adresinize ulaşır."
+  },
+  {
+    "question": "Hangi ödeme yöntemlerini kabul ediyorsunuz?",
+    "answer": "Yalnızca banka veya kredi kartıyla ödeme yapılabilir. Kartınız destekliyorsa taksit seçenekleri ödeme adımında görünür."
+  },
+  {
+    "question": "Kargo ücreti ne kadar?",
+    "answer": "Standart kargo 129 TL’dir; 3.500 TL ve üzeri siparişlerde ücretsizdir. Hızlı kargo 199 TL’dir."
+  },
+  {
+    "question": "Beden değişimi yapabilir miyim?",
+    "answer": "Ürünler siparişe özel üretildiği için ürün kusurlu değilse beden değişimi yapılamaz. Sipariş öncesi beden tablosunu incelemenizi öneririz."
+  },
+  {
+    "question": "Ürünler oversize mi, dar mı kalıyor?",
+    "answer": "Tişört ve hoodie modellerimiz oversize kalıptır. Normal bedeninizi seçerseniz bol bir görünüm elde edersiniz."
+  },
+  {
+    "question": "Siparişimi iptal edebilir miyim?",
+    "answer": "Üretime alınmadan önce iptal edebilirsiniz. Üretim başladıktan sonra iptal talebi kabul edilemeyebilir."
+  },
+  {
+    "question": "Hasarlı veya hatalı ürün gelirse ne yapmalıyım?",
+    "answer": "Teslimattan itibaren 7 gün içinde fotoğrafla bize bildirin. Ürün değiştirilir veya ücret iadesi yapılır."
+  },
+  {
+    "question": "Kupon kodunu nasıl kullanırım?",
+    "answer": "Sepet sayfasındaki kupon alanına kodu yazıp uygula butonuna basmanız yeterlidir."
+  },
+  {
+    "question": "Baskılar yıkamada solar mı?",
+    "answer": "Dijital baskılarımız yıkamaya dayanıklıdır. Ürünü ters çevirip 30 derecede yıkamanızı öneririz."
+  },
+  {
+    "question": "Stokta olmayan bir bedeni nasıl alabilirim?",
+    "answer": "Ürünler talebe göre üretildiğinden bedenler genelde sipariş verilebilir durumdadır. Tükenen bedenler ürün sayfasında işaretlenir."
+  },
+  {
+    "question": "Siparişimi nasıl takip ederim?",
+    "answer": "Hesabım sayfasındaki siparişlerim bölümünden durumu görebilirsiniz. Kargoya verildiğinde takip numarası e-postayla iletilir."
+  },
+  {
+    "question": "Kişisel verilerim güvende mi?",
+    "answer": "Verileriniz yalnızca sipariş ve destek süreçleri için işlenir. Ayrıntılar KVKK ve gizlilik sayfalarında yer alır."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "type": "oversize-tshirt",
+    "rows": [
+      {
+        "size": "S",
+        "chest": 56,
+        "length": 70,
+        "sleeve": 24
+      },
+      {
+        "size": "M",
+        "chest": 60,
+        "length": 72,
+        "sleeve": 25
+      },
+      {
+        "size": "L",
+        "chest": 64,
+        "length": 74,
+        "sleeve": 26
+      },
+      {
+        "size": "XL",
+        "chest": 68,
+        "length": 76,
+        "sleeve": 27
+      },
+      {
+        "size": "XXL",
+        "chest": 72,
+        "length": 78,
+        "sleeve": 28
+      }
+    ]
+  },
+  {
+    "type": "oversize-hoodie",
+    "rows": [
+      {
+        "size": "S",
+        "chest": 60,
+        "length": 70,
+        "sleeve": 58
+      },
+      {
+        "size": "M",
+        "chest": 64,
+        "length": 72,
+        "sleeve": 59
+      },
+      {
+        "size": "L",
+        "chest": 68,
+        "length": 74,
+        "sleeve": 60
+      },
+      {
+        "size": "XL",
+        "chest": 72,
+        "length": 76,
+        "sleeve": 61
+      },
+      {
+        "size": "XXL",
+        "chest": 76,
+        "length": 78,
+        "sleeve": 62
+      }
+    ]
+  },
+  {
+    "type": "sweatpant-jogger",
+    "rows": [
+      {
+        "size": "S",
+        "chest": 38,
+        "length": 100,
+        "sleeve": 14
+      },
+      {
+        "size": "M",
+        "chest": 42,
+        "length": 102,
+        "sleeve": 15
+      },
+      {
+        "size": "L",
+        "chest": 46,
+        "length": 104,
+        "sleeve": 16
+      },
+      {
+        "size": "XL",
+        "chest": 50,
+        "length": 106,
+        "sleeve": 17
+      },
+      {
+        "size": "XXL",
+        "chest": 54,
+        "length": 108,
+        "sleeve": 18
+      }
+    ]
+  },
+  {
+    "type": "short",
+    "rows": [
+      {
+        "size": "S",
+        "chest": 38,
+        "length": 48,
+        "sleeve": 30
+      },
+      {
+        "size": "M",
+        "chest": 42,
+        "length": 50,
+        "sleeve": 31
+      },
+      {
+        "size": "L",
+        "chest": 46,
+        "length": 52,
+        "sleeve": 32
+      },
+      {
+        "size": "XL",
+        "chest": 50,
+        "length": 54,
+        "sleeve": 33
+      },
+      {
+        "size": "XXL",
+        "chest": 54,
+        "length": 56,
+        "sleeve": 34
+      }
+    ]
+  }
+]

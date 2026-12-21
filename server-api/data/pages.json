@@ -1,0 +1,580 @@
+[
+  {
+    "slug": "biz-kimiz",
+    "title": "Biz Kimiz",
+    "description": "Siyah giyimi ve özgün grafik tasarımı bir araya getiren, siparişe özel üretim yapan bir giyim markasıyız.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Hikayemiz",
+        "paragraphs": [
+          "Küçük bir tasarım masasında, siyah bir tişörtün üzerine çizilen ilk deneme baskıyla başladık. Bugün aynı merakla anime, oyun, çizgi roman ve motor kültüründen ilham alan özgün seriler tasarlıyoruz.",
+          "Her seri, kendi içinde bir hikaye anlatan kurgusal karakterler ve semboller üzerine kurulu. Hiçbir tasarımımız başka bir yapımın görselini kullanmaz."
+        ]
+      },
+      {
+        "heading": "Neden siparişe özel üretim?",
+        "paragraphs": [
+          "Stok biriktirmek yerine siparişiniz verildikten sonra üretim yapıyoruz. Böylece hem gereksiz üretimin önüne geçiyor hem de her parçanın taze ve kusursuz baskıyla size ulaşmasını sağlıyoruz."
+        ]
+      },
+      {
+        "heading": "Değerlerimiz",
+        "paragraphs": [
+          "Kalite ve şeffaflık bizim için pazarlık konusu değildir."
+        ],
+        "list": [
+          "Dayanıklı, yüksek gramajlı pamuklu kumaşlar",
+          "Yıkamada solmayan dijital baskı teknolojisi",
+          "Açık fiyat, açık teslimat süresi",
+          "Müşteri sorularına aynı gün dönüş"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sss",
+    "title": "Sıkça Sorulan Sorular",
+    "description": "Sipariş, ödeme, teslimat ve ürün bakımıyla ilgili en çok merak edilen soruların kısa yanıtları.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Sipariş ve üretim",
+        "paragraphs": [
+          "Ürünlerimiz siparişe özel üretildiği için hazırlık süresi 5–7 iş günüdür. Bu süre kargo süresine dahil değildir.",
+          "Siparişiniz üretime alındıktan sonra iptal edilemeyebilir. Ayrıntılar için iptal ve iade sayfamıza bakabilirsiniz."
+        ]
+      },
+      {
+        "heading": "Ödeme",
+        "paragraphs": [
+          "Sitemizde yalnızca banka veya kredi kartıyla ödeme yapılır. Kartınızın desteklediği taksit seçenekleri ödeme adımında listelenir."
+        ]
+      },
+      {
+        "heading": "Kargo",
+        "paragraphs": [
+          "Standart kargo 129 TL, 3.500 TL ve üzeri siparişlerde ücretsizdir. Hızlı kargo seçeneği 199 TL’dir."
+        ]
+      },
+      {
+        "heading": "Daha fazla yardım",
+        "paragraphs": [
+          "Aradığınız yanıtı bulamadıysanız iletişim sayfamızdan bize ulaşabilirsiniz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "beden-rehberi",
+    "title": "Beden Rehberi",
+    "description": "Doğru bedeni seçmenize yardımcı olacak ölçü tabloları ve ölçü alma ipuçları.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Ölçüleri nasıl almalısınız?",
+        "paragraphs": [
+          "Sahip olduğunuz ve üzerinizde rahat oturan bir tişört ya da hoodie’yi düz bir zemine serin. Göğüs genişliğini koltuk altından koltuk altına, boyu ise omuz dikişinden etek ucuna kadar ölçün."
+        ]
+      },
+      {
+        "heading": "Oversize kalıp hakkında",
+        "paragraphs": [
+          "Ürünlerimiz oversize kalıptır; omuz çizgisi düşük, gövde bol kesimlidir. Normal bedeninizi seçerseniz modelde görülen bol görünümü yakalarsınız.",
+          "Daha oturaklı bir görünüm istiyorsanız bir beden küçüğünü tercih edebilirsiniz."
+        ]
+      },
+      {
+        "heading": "Beden tablosu",
+        "paragraphs": [
+          "Ürün sayfasındaki BEDEN TABLOSU bağlantısından ürün türüne özel ölçüleri görebilirsiniz. Tablodaki değerler santimetre cinsindendir ve ±2 cm tolerans içerir."
+        ]
+      },
+      {
+        "heading": "Beden değişimi",
+        "paragraphs": [
+          "Siparişe özel üretilen ürünlerde, ürün kusurlu değilse beden değişimi yapılamamaktadır. Bu nedenle sipariş öncesinde tabloyu incelemenizi öneririz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "teslimat-ve-siparis-takibi",
+    "title": "Teslimat ve Sipariş Takibi",
+    "description": "Siparişinizin hangi aşamada olduğunu ve ne zaman elinize ulaşacağını öğrenin.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Sipariş aşamaları",
+        "paragraphs": [
+          "Siparişiniz dört aşamadan geçer."
+        ],
+        "list": [
+          "Alındı: Ödemeniz onaylandı",
+          "Üretimde: Ürününüz baskıya girdi (5–7 iş günü)",
+          "Kargoda: Paketiniz kargo firmasına teslim edildi",
+          "Teslim edildi: Siparişiniz adresinize ulaştı"
+        ]
+      },
+      {
+        "heading": "Takip",
+        "paragraphs": [
+          "Hesabım sayfasındaki siparişlerim bölümünden durumu anlık görebilirsiniz. Kargoya verildiğinde takip numarası e-posta ile paylaşılır."
+        ]
+      },
+      {
+        "heading": "Teslimat süresi",
+        "paragraphs": [
+          "Üretim süresine ek olarak standart kargo ile 2–4, hızlı kargo ile 1–2 iş günü teslimat süresi öngörülür."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "odeme-ve-guvenli-alisveris",
+    "title": "Ödeme ve Güvenli Alışveriş",
+    "description": "Kart ile ödeme, taksit seçenekleri ve ödeme güvenliği hakkında bilgiler.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Ödeme yöntemi",
+        "paragraphs": [
+          "Mağazamızda yalnızca banka ve kredi kartı ile ödeme kabul edilir. Havale, kapıda ödeme ve benzeri yöntemler sunulmamaktadır."
+        ]
+      },
+      {
+        "heading": "Taksit",
+        "paragraphs": [
+          "Kartınızın bankası destekliyorsa ödeme adımında taksit seçeneklerini görürsünüz. Taksit sayısı ve vade farkı bankanıza göre değişebilir."
+        ]
+      },
+      {
+        "heading": "Güvenlik",
+        "paragraphs": [
+          "Kart bilgileriniz ödeme sağlayıcısının güvenli altyapısında işlenir; sistemlerimizde saklanmaz.",
+          "Tüm sayfalar şifreli bağlantı üzerinden sunulur."
+        ]
+      },
+      {
+        "heading": "İlk adımlar",
+        "paragraphs": [
+          "Sorun yaşarsanız kartınızdan çekim yapılmadan önce işlemin iptal edildiğini bankanızdan doğrulayabilirsiniz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "siparis-uzerine-uretim",
+    "title": "Siparişe Özel Üretim",
+    "description": "Ürünlerimiz siz sipariş verdikten sonra üretilir. Süreç ve süreler hakkında ayrıntılar.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Süreç nasıl işliyor?",
+        "paragraphs": [
+          "Sipariş verdiğinizde ürününüz üretim sırasına alınır. Kumaş kesilir, baskı yapılır, kalite kontrolden geçirilir ve paketlenir."
+        ]
+      },
+      {
+        "heading": "Üretim süresi",
+        "paragraphs": [
+          "Üretim süresi 5–7 iş günüdür. Yoğun kampanya dönemlerinde bu süre bir iki gün uzayabilir; bu durumda size bilgi verilir."
+        ]
+      },
+      {
+        "heading": "Avantajları",
+        "paragraphs": [
+          "Siparişe özel üretimin sağladığı faydalar:"
+        ],
+        "list": [
+          "Her ürün taze baskıyla hazırlanır",
+          "Atıl stok ve gereksiz üretim azalır",
+          "Geniş seri yelpazesini düşük maliyetle sunabiliriz"
+        ]
+      },
+      {
+        "heading": "Değişim koşulları",
+        "paragraphs": [
+          "Üretimin doğası gereği, kusurlu olmadığı sürece beden değişimi yapılmaz. Ürünü sipariş etmeden önce beden rehberini inceleyin."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kuponlar",
+    "title": "Kuponlar",
+    "description": "İndirim kuponlarının nasıl kullanılacağı ve geçerlilik koşulları.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Kupon nasıl kullanılır?",
+        "paragraphs": [
+          "Sepet sayfasındaki kupon alanına kodunuzu yazıp uygula butonuna basın. İndirim tutarı özetin altında gösterilir."
+        ]
+      },
+      {
+        "heading": "Güncel kuponlar",
+        "paragraphs": [
+          "Aşağıdaki kodlar şu anda geçerlidir."
+        ],
+        "list": [
+          "HOSGELDIN10: Yeni üyelere ilk siparişte %10 indirim",
+          "KIS20: Kış indirimi kampanyasında %20 indirim",
+          "HOODIE15: Hoodie haftasında %15 indirim"
+        ]
+      },
+      {
+        "heading": "Koşullar",
+        "paragraphs": [
+          "Her kupon yalnızca belirtilen alt sepet tutarının üzerinde geçerlidir. Aynı siparişte birden fazla kupon birleştirilemez."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "urun-bakimi",
+    "title": "Ürün Bakımı",
+    "description": "Baskılı giyimlerin uzun ömürlü olması için yıkama ve ütüleme önerileri.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Yıkama",
+        "paragraphs": [
+          "Ürünü ters çevirip 30 derecede, benzer renklerle yıkayın. Çamaşır suyu ve yumuşatıcı kullanmayın."
+        ]
+      },
+      {
+        "heading": "Kurutma",
+        "paragraphs": [
+          "Kurutma makinesinden kaçının, gölgede ve yatay şekilde kurutun. Doğrudan güneş siyah kumaşın rengini soldurabilir."
+        ]
+      },
+      {
+        "heading": "Ütüleme",
+        "paragraphs": [
+          "Baskının üzerine doğrudan ütü basmayın. Ürünü ters çevirip düşük ısıda ütüleyin."
+        ]
+      },
+      {
+        "heading": "Saklama",
+        "paragraphs": [
+          "Hoodie ve eşofmanları asmak yerine katlayarak saklayın; kumaşın omuz bölgesinde esneme yapmasını engellersiniz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mesafeli-satis-sozlesmesi",
+    "title": "Mesafeli Satış Sözleşmesi",
+    "description": "Mağaza ile alıcı arasındaki satış ilişkisinin temel koşulları.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Taraflar",
+        "paragraphs": [
+          "Bu sözleşme, siteden alışveriş yapan alıcı ile mağaza arasında, siparişin onaylandığı anda kurulur."
+        ]
+      },
+      {
+        "heading": "Sözleşmenin konusu",
+        "paragraphs": [
+          "Sözleşmenin konusu, alıcının internet sitesinde belirttiği nitelikteki ürünün satışı ve teslimidir. Ürünler siparişe özel üretilir."
+        ]
+      },
+      {
+        "heading": "Teslimat",
+        "paragraphs": [
+          "Ürün, üretim süresi olan 5–7 iş günü ve kargo süresi sonunda alıcının bildirdiği adrese teslim edilir. Kargo ücreti sipariş özetinde gösterilir; 3.500 TL ve üzeri siparişlerde standart kargo ücretsizdir."
+        ]
+      },
+      {
+        "heading": "Ödeme",
+        "paragraphs": [
+          "Ödeme yalnızca kredi veya banka kartıyla yapılır. Taksit seçenekleri bankaya göre belirlenir."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "on-bilgilendirme-formu",
+    "title": "Ön Bilgilendirme Formu",
+    "description": "Satın alma işleminden önce alıcıya verilmesi gereken temel bilgiler.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Ürün bilgileri",
+        "paragraphs": [
+          "Ürünün adı, rengi, bedeni, adedi ve vergiler dahil fiyatı sipariş özetinde belirtilir."
+        ]
+      },
+      {
+        "heading": "Üretim ve teslimat",
+        "paragraphs": [
+          "Ürünler sipariş sonrasında üretildiği için hazırlık süresi 5–7 iş günüdür. Kargo ücreti sipariş özetinde ayrıca gösterilir."
+        ]
+      },
+      {
+        "heading": "Cayma hakkı",
+        "paragraphs": [
+          "Kişiye özel ve siparişe özel üretilen ürünlerde, mevzuatın izin verdiği ölçüde cayma hakkı sınırlı olabilir. Ayrıntılar iptal ve iade sayfasında yer alır."
+        ]
+      },
+      {
+        "heading": "Başvuru yolları",
+        "paragraphs": [
+          "Şikayet ve itirazlarınızı iletişim sayfamız üzerinden iletebilirsiniz."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "iptal-ve-iade",
+    "title": "İptal ve İade",
+    "description": "Sipariş iptali, ürün iadesi ve kusurlu ürün durumunda izlenecek adımlar.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Sipariş iptali",
+        "paragraphs": [
+          "Siparişiniz üretime alınmadan önce iptal edebilirsiniz. Üretim başladıktan sonra iptal talebi, kumaş ve baskı maliyeti oluştuğu için kabul edilemeyebilir."
+        ]
+      },
+      {
+        "heading": "Kusurlu ürün",
+        "paragraphs": [
+          "Ürününüz hatalı baskılı, yırtık veya yanlış geldiyse teslimattan itibaren 7 gün içinde fotoğrafla bildirin. Ürün ücretsiz değiştirilir ya da ücret iadesi yapılır."
+        ]
+      },
+      {
+        "heading": "Beden değişimi",
+        "paragraphs": [
+          "Siparişe özel üretilen ürünlerde, kusurlu olmadığı sürece beden değişimi yapılamaz."
+        ]
+      },
+      {
+        "heading": "İade süreci",
+        "paragraphs": [
+          "Onaylanan iadelerde tutar, ödemenin yapıldığı karta bankanın süreçlerine bağlı olarak 2–10 iş günü içinde yansır."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "teslimat-kosullari",
+    "title": "Teslimat Koşulları",
+    "description": "Kargo ücretleri, teslimat süreleri ve kargo firmaları hakkında bilgiler.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Kargo seçenekleri",
+        "paragraphs": [
+          "İki teslimat seçeneği sunuyoruz."
+        ],
+        "list": [
+          "Standart (DHL): 129 TL, 3.500 TL ve üzeri siparişlerde ücretsiz, 2–4 iş günü",
+          "Hızlı (Sürat Kargo): 199 TL, 1–2 iş günü"
+        ]
+      },
+      {
+        "heading": "Toplam süre",
+        "paragraphs": [
+          "Üretim süresi olan 5–7 iş günü ve seçilen kargo süresi toplanarak teslimat tarihi hesaplanır."
+        ]
+      },
+      {
+        "heading": "Teslim alırken",
+        "paragraphs": [
+          "Paketi teslim alırken ambalajda hasar varsa kargo görevlisi huzurunda tutanak tutturun ve bize bildirin."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kisisellestirilmis-uretim",
+    "title": "Kişiselleştirilmiş Üretim",
+    "description": "Siparişe özel hazırlanan ürünler için geçerli özel koşullar.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Kapsam",
+        "paragraphs": [
+          "Sipariş sonrası kumaşı kesilen ve baskısı yapılan tüm ürünler kişiselleştirilmiş üretim kapsamında değerlendirilir."
+        ]
+      },
+      {
+        "heading": "Beden değişimi yok",
+        "paragraphs": [
+          "Bu ürünlerde beden değişimi, ürün kusurlu değilse yapılamaz. Doğru bedeni seçmeniz için beden rehberini kullanın."
+        ]
+      },
+      {
+        "heading": "Kusur halinde",
+        "paragraphs": [
+          "Üretim hatası, baskı kayması veya kumaş kusuru varsa değişim veya iade hakkınız saklıdır."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kvkk",
+    "title": "KVKK Aydınlatma Metni",
+    "description": "Kişisel verilerinizin hangi amaçla işlendiğine dair aydınlatma bilgileri.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "İşlenen veriler",
+        "paragraphs": [
+          "Ad, soyad, e-posta, telefon, teslimat adresi ve sipariş geçmişi gibi veriler yalnızca hizmeti sunmak için işlenir."
+        ]
+      },
+      {
+        "heading": "İşleme amaçları",
+        "paragraphs": [
+          "Verileriniz şu amaçlarla kullanılır."
+        ],
+        "list": [
+          "Siparişin alınması ve teslim edilmesi",
+          "Müşteri destek taleplerinin yanıtlanması",
+          "Yasal yükümlülüklerin yerine getirilmesi"
+        ]
+      },
+      {
+        "heading": "Haklarınız",
+        "paragraphs": [
+          "Verilerinize erişme, düzeltme, silme ve işlemeye itiraz etme haklarına sahipsiniz. Başvurularınızı iletişim sayfamız üzerinden iletebilirsiniz."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gizlilik-ve-guvenlik",
+    "title": "Gizlilik ve Güvenlik",
+    "description": "Hesabınızı ve bilgilerinizi nasıl koruduğumuz hakkında kısa bir özet.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Veri güvenliği",
+        "paragraphs": [
+          "Hesap bilgileriniz güvenli bir kimlik doğrulama altyapısında tutulur. Şifreniz bizim tarafımızdan görülemez."
+        ]
+      },
+      {
+        "heading": "Üçüncü taraflar",
+        "paragraphs": [
+          "Verileriniz, hizmetin gerektirdiği ölçüde kargo ve ödeme firmalarıyla paylaşılır; reklam amaçlı satılmaz."
+        ]
+      },
+      {
+        "heading": "Sizin için öneriler",
+        "paragraphs": [
+          "Güçlü bir şifre seçin ve şifrenizi başka sitelerle paylaşmayın. Şüpheli bir durumda hemen şifrenizi sıfırlayın."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cerez-politikasi",
+    "title": "Çerez Politikası",
+    "description": "Sitede kullanılan çerezler ve tercihlerinizi nasıl yönetebileceğiniz.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Çerez nedir?",
+        "paragraphs": [
+          "Çerezler, tarayıcınızda saklanan küçük metin dosyalarıdır. Siteyi sizin için daha kullanışlı hale getirmeye yardımcı olurlar."
+        ]
+      },
+      {
+        "heading": "Kullandığımız çerezler",
+        "paragraphs": [
+          "Sitemizde şu türde çerezler bulunur."
+        ],
+        "list": [
+          "Zorunlu çerezler: Sepet ve oturum işlevleri",
+          "Tercih çerezleri: Seçtiğiniz ayarların hatırlanması",
+          "Analitik çerezler: Anonim kullanım istatistikleri"
+        ]
+      },
+      {
+        "heading": "Tercihleriniz",
+        "paragraphs": [
+          "Çerez banner’ındaki Ayarlar bölümünden tercihlerinizi değiştirebilir veya zorunlu olmayan çerezleri reddedebilirsiniz."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kullanim-sartlari",
+    "title": "Kullanım Şartları",
+    "description": "Siteyi kullanırken geçerli olan genel kurallar.",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "sections": [
+      {
+        "heading": "Genel",
+        "paragraphs": [
+          "Siteyi kullanarak bu şartları kabul etmiş sayılırsınız. Şartlar zaman zaman güncellenebilir."
+        ]
+      },
+      {
+        "heading": "İçerik hakları",
+        "paragraphs": [
+          "Sitedeki tasarımlar, görseller ve metinler mağazaya aittir. İzinsiz kopyalanamaz veya ticari amaçla kullanılamaz."
+        ]
+      },
+      {
+        "heading": "Kullanıcı sorumluluğu",
+        "paragraphs": [
+          "Hesabınızdaki bilgilerin doğruluğundan ve şifrenizin güvenliğinden siz sorumlusunuz."
+        ]
+      },
+      {
+        "heading": "Sorumluluğun sınırı",
+        "paragraphs": [
+          "Mağaza, mücbir sebepler ve üçüncü kişilerden kaynaklanan kesintilerden sorumlu tutulamaz."
+        ]
+      },
+      {
+        "heading": "Bilgilendirme",
+        "paragraphs": [
+          "Bu metin, eğitim amacıyla hazırlanmış kurgusal bir mağaza projesi için yazılmış örnek içeriktir. Gerçek bir hukuki işlem veya ticari taahhüt oluşturmaz."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ser-01",
+    "slug": "void-pilot",
+    "name": "Void Pilot",
+    "tagline": "Boşluğun ötesinde uçuş",
+    "description": "Terk edilmiş bir yıldız kapısından geçen yalnız pilotun hikayesi. Soğuk mavi gökyüzü, neon göstergeler ve devasa makine silüetleri.",
+    "logo": "/img/series/void-pilot-logo.svg",
+    "banner": "/img/series/void-pilot.svg",
+    "themeSlug": "anime"
+  },
+  {
+    "id": "ser-02",
+    "slug": "neon-ronin",
+    "name": "Neon Ronin",
+    "tagline": "Neon yağmurda tek kılıç",
+    "description": "Geleneksel mürekkep çizgilerini neon şehir ışıklarıyla buluşturan gezgin savaşçı serisi.",
+    "logo": "/img/series/neon-ronin-logo.svg",
+    "banner": "/img/series/neon-ronin.svg",
+    "themeSlug": "japanese-art"
+  },
+  {
+    "id": "ser-03",
+    "slug": "midnight-courier",
+    "name": "Midnight Courier",
+    "tagline": "Gece yarısı teslimat",
+    "description": "Her gece ışıkları sönen bir şehirde gizemli paketler taşıyan kuryenin sinematik hikayesi.",
+    "logo": "/img/series/midnight-courier-logo.svg",
+    "banner": "/img/series/midnight-courier.svg",
+    "themeSlug": "film-dizi"
+  },
+  {
+    "id": "ser-04",
+    "slug": "pixel-warden",
+    "name": "Pixel Warden",
+    "tagline": "Her seviye bir nöbet",
+    "description": "Sekiz bitlik dünyaların bekçisi Pixel Warden ile retro oyun estetiği.",
+    "logo": "/img/series/pixel-warden-logo.svg",
+    "banner": "/img/series/pixel-warden.svg",
+    "themeSlug": "gaming"
+  },
+  {
+    "id": "ser-05",
+    "slug": "captain-static",
+    "name": "Captain Static",
+    "tagline": "Statik yüklü kahraman",
+    "description": "Çizgi roman karelerinden fırlayan, elektrik çarpmış kahramanın gürültülü maceraları.",
+    "logo": "/img/series/captain-static-logo.svg",
+    "banner": "/img/series/captain-static.svg",
+    "themeSlug": "comics"
+  },
+  {
+    "id": "ser-06",
+    "slug": "hollow-bloom",
+    "name": "Hollow Bloom",
+    "tagline": "Karanlıkta açan çiçek",
+    "description": "İçi boş çiçekler, kırık camlar ve gotik desenlerle gölgeli bir bahçe.",
+    "logo": "/img/series/hollow-bloom-logo.svg",
+    "banner": "/img/series/hollow-bloom.svg",
+    "themeSlug": "dark-art"
+  },
+  {
+    "id": "ser-07",
+    "slug": "chrome-kitsune",
+    "name": "Chrome Kitsune",
+    "tagline": "Gece sürüşü başlıyor",
+    "description": "Krom kaplı tilki maskeli sürücülerin neon aydınlatmalı gece yarışları.",
+    "logo": "/img/series/chrome-kitsune-logo.svg",
+    "banner": "/img/series/chrome-kitsune.svg",
+    "themeSlug": "tokio-riders-club"
+  },
+  {
+    "id": "ser-08",
+    "slug": "rev-syndicate",
+    "name": "Rev Syndicate",
+    "tagline": "Gaz kökte, kural yok",
+    "description": "Garajdan pist kenarına uzanan yarış kültürü; piston, jant ve egzoz motifleri.",
+    "logo": "/img/series/rev-syndicate-logo.svg",
+    "banner": "/img/series/rev-syndicate.svg",
+    "themeSlug": "car-merch"
+  },
+  {
+    "id": "ser-09",
+    "slug": "iron-requiem",
+    "name": "Iron Requiem",
+    "tagline": "Ağır riff, sert tasarım",
+    "description": "Kurgusal bir ağır müzik topluluğunun sahne ışıklarından sert logolara uzanan serisi.",
+    "logo": "/img/series/iron-requiem-logo.svg",
+    "banner": "/img/series/iron-requiem.svg",
+    "themeSlug": "metal"
+  },
+  {
+    "id": "ser-10",
+    "slug": "paper-comet",
+    "name": "Paper Comet",
+    "tagline": "Kağıttan bir kuyruklu yıldız",
+    "description": "Katlanmış kağıt, kuyruklu yıldız ve soyut geometri üzerine deneysel bir seri.",
+    "logo": "/img/series/paper-comet-logo.svg",
+    "banner": "/img/series/paper-comet.svg",
+    "themeSlug": "diger"
+  }
+]

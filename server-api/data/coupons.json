@@ -1,0 +1,23 @@
+[
+  {
+    "code": "HOSGELDIN10",
+    "description": "Yeni üyelere ilk siparişte %10 indirim",
+    "type": "percent",
+    "value": 10,
+    "minSubtotal": 750
+  },
+  {
+    "code": "KIS20",
+    "description": "Kış indirimi kampanyasında %20 indirim",
+    "type": "percent",
+    "value": 20,
+    "minSubtotal": 1500
+  },
+  {
+    "code": "HOODIE15",
+    "description": "Hoodie haftasında %15 indirim",
+    "type": "percent",
+    "value": 15,
+    "minSubtotal": 1200
+  }
+]
