@@ -51,7 +51,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex, follow' }] })
     </EmptyState>
 
     <template v-else>
-      <div class="search__bar">
+      <div class="list-toolbar">
         <PageTitleBar :title="`“${q}” için sonuçlar`" :count="meta?.total" />
         <OFilterPanel v-model="filters" />
       </div>
@@ -80,9 +80,5 @@ useHead({ meta: [{ name: 'robots', content: 'noindex, follow' }] })
 </template>
 
 <style scoped>
-.search { display: flex; flex-direction: column; gap: 16px; }
-.search__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-@media (min-width: 768px) {
-  .search__bar { grid-template-columns: minmax(0, 1fr) auto; }
-}
+.search { display: flex; flex-direction: column; gap: var(--gap); }
 </style>

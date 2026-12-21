@@ -14,10 +14,19 @@ const hasBack = computed(() => !!props.backTo || props.showBack)
 </template>
 
 <style scoped>
-.bar { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 8px 0 16px; background: var(--c-surface-3); }
-.bar__back { display: grid; place-items: center; width: 40px; height: 40px; margin-left: -12px; background: transparent; border: 0; border-radius: 0; color: var(--c-text); }
-.bar__back:hover { color: var(--c-accent); }
-.bar__title { flex: 1; min-width: 0; font-size: var(--fs-md); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar__count { color: var(--c-text-muted); font-weight: 500; }
-.bar__actions { display: flex; align-items: center; gap: 4px; }
+.bar { display: flex; align-items: center; gap: var(--gap); min-height: var(--bar-h); padding: 8px; background: var(--c-surface-1); }
+.bar__back {
+  display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--c-surface-1); border: 1px solid var(--c-border); border-radius: 0; color: var(--c-text);
+}
+.bar__back:hover { color: var(--c-accent); border-color: var(--c-accent); }
+.bar__title {
+  flex: 1; min-width: 0; padding: 0 4px; font-size: var(--fs-lg); font-weight: 700; text-transform: uppercase; line-height: 1.2;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.bar__count { color: var(--c-text-muted); font-weight: 600; }
+.bar__actions { display: flex; align-items: center; gap: var(--gap); }
+/* sayfalar aksiyon slotunda 36px kutu butonlar kullanır */
+.bar__actions :deep(button), .bar__actions :deep(a) { width: 36px; height: 36px; }
+@media (min-width: 768px) { .bar__title { font-size: var(--fs-page-title); } }
 </style>

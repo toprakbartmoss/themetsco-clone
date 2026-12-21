@@ -54,7 +54,7 @@ usePageSeo(() => ({
     </section>
 
     <div class="sr__list container">
-      <div class="sr__bar">
+      <div class="list-toolbar">
         <PageTitleBar :title="`${series.name.toUpperCase()} ÜRÜNLERİ`" :count="meta?.total" back-to="/seri" />
         <OFilterPanel v-model="filters" hide-series />
       </div>
@@ -99,9 +99,8 @@ usePageSeo(() => ({
 .sr__tagline { font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--c-accent); }
 .sr__name { font-size: var(--fs-xl); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-caps); }
 .sr__desc { display: none; max-width: 640px; font-size: var(--fs-sm); color: var(--c-text-muted); line-height: 1.6; }
-.sr__list { display: flex; flex-direction: column; gap: 16px; }
-.sr__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.sr__others { display: flex; flex-direction: column; gap: 16px; }
+.sr__list { display: flex; flex-direction: column; gap: var(--gap); }
+.sr__others { display: flex; flex-direction: column; gap: var(--gap); }
 .sr__links { display: grid; grid-auto-flow: column; grid-auto-columns: 120px; gap: var(--gap); overflow-x: auto; scrollbar-width: none; list-style: none; padding: 0; margin: 0; }
 .sr__link { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--c-border); background: var(--c-surface-1); text-align: center; font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-caps); text-transform: uppercase; }
 .sr__link:hover { border-color: var(--c-accent); color: var(--c-accent); }
@@ -110,7 +109,6 @@ usePageSeo(() => ({
   .sr__desc { display: block; }
   .sr__logo { width: 96px; }
   .sr__name { font-size: var(--fs-2xl); }
-  .sr__bar { grid-template-columns: minmax(0, 1fr) auto; }
 }
 @media (min-width: 1200px) {
   .sr__links { grid-auto-flow: row; grid-template-columns: repeat(10, 1fr); grid-auto-columns: auto; overflow: visible; }

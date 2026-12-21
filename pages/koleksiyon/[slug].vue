@@ -49,12 +49,10 @@ usePageSeo(() => ({
 
 <template>
   <div class="list container">
-    <div class="list__bar">
+    <div class="list-toolbar">
       <PageTitleBar :title="title" :count="meta?.total" show-back @back="router.back()" />
       <OFilterPanel v-model="filters" :hide-type="category?.kind === 'type'" />
     </div>
-
-    <p v-if="category?.description" class="list__desc">{{ category.description }}</p>
 
     <OProductGrid
       :products="items"
@@ -68,14 +66,12 @@ usePageSeo(() => ({
     </OProductGrid>
 
     <LoadMore :shown="hasMore" :loading="loadingMore" @load="loadMore" />
+
+    <p v-if="category?.description" class="list__desc">{{ category.description }}</p>
   </div>
 </template>
 
 <style scoped>
-.list { display: flex; flex-direction: column; gap: 16px; }
-.list__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.list { display: flex; flex-direction: column; gap: var(--gap); }
 .list__desc { color: var(--c-text-muted); font-size: var(--fs-sm); max-width: 760px; }
-@media (min-width: 768px) {
-  .list__bar { grid-template-columns: minmax(0, 1fr) auto; }
-}
 </style>

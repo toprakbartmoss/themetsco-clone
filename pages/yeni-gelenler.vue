@@ -23,7 +23,7 @@ usePageSeo(() => ({
 
 <template>
   <div class="list container">
-    <div class="list__bar">
+    <div class="list-toolbar">
       <PageTitleBar title="YENİ GELENLER" :count="meta?.total" show-back @back="router.back()" />
       <OFilterPanel v-model="filters" />
     </div>
@@ -44,9 +44,5 @@ usePageSeo(() => ({
 </template>
 
 <style scoped>
-.list { display: flex; flex-direction: column; gap: 16px; }
-.list__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-@media (min-width: 768px) {
-  .list__bar { grid-template-columns: minmax(0, 1fr) auto; }
-}
+.list { display: flex; flex-direction: column; gap: var(--gap); }
 </style>

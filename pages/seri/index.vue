@@ -34,7 +34,7 @@ usePageSeo(() => ({
 </template>
 
 <style scoped>
-.series { display: flex; flex-direction: column; gap: 16px; }
+.series { display: flex; flex-direction: column; gap: var(--gap); }
 .series__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); list-style: none; padding: 0; margin: 0; }
 .series__card { display: flex; flex-direction: column; height: 100%; border-radius: 0; }
 .series__card:hover { border-color: var(--c-accent); }

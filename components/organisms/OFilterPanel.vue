@@ -128,7 +128,7 @@ function resetAll() {
 <style scoped>
 .fp { position: relative; }
 .fp__toggle {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 220px; height: 100%; min-height: 48px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 220px; height: 100%; min-height: var(--bar-h);
   padding: 0 16px; background: var(--c-surface-1); border: 1px solid var(--c-border); color: var(--c-text);
   font-size: var(--fs-sm); font-weight: 700; letter-spacing: var(--ls-caps);
 }
