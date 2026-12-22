@@ -5,7 +5,7 @@
     "name": "OVERSIZE TİŞÖRT",
     "kind": "type",
     "description": "Tüm oversize tişört modelleri: bol kesimli, düşük omuzlu tişört.",
-    "image": "/img/categories/oversize-tshirt.svg"
+    "image": "/img/photos/void-pilot-oversize-tshirt-600.webp"
   },
   {
     "id": "cat-02",
@@ -13,7 +13,7 @@
     "name": "OVERSIZE HOODIE",
     "kind": "type",
     "description": "Tüm oversize hoodie modelleri: kapüşonlu, kangru cepli, içi şardonlu hoodie.",
-    "image": "/img/categories/oversize-hoodie.svg"
+    "image": "/img/photos/neon-ronin-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-03",
@@ -21,7 +21,7 @@
     "name": "EŞOFMAN",
     "kind": "type",
     "description": "Tüm jogger eşofman modelleri: lastikli belli, paçası manşetli jogger eşofman altı.",
-    "image": "/img/categories/sweatpant-jogger.svg"
+    "image": "/img/photos/chrome-kitsune-sweatpant-jogger-600.webp"
   },
   {
     "id": "cat-04",
@@ -29,7 +29,7 @@
     "name": "ŞORT",
     "kind": "type",
     "description": "Tüm şort modelleri: diz üstü boyda rahat şort.",
-    "image": "/img/categories/short.svg"
+    "image": "/img/photos/rev-syndicate-short-600.webp"
   },
   {
     "id": "cat-05",
@@ -37,7 +37,7 @@
     "name": "ANIME",
     "kind": "theme",
     "description": "Animasyon dünyasından esinlenen kurgusal pilotlar, uzay gemileri ve gökyüzü sahneleri.",
-    "image": "/img/categories/anime.svg"
+    "image": "/img/photos/void-pilot-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-06",
@@ -45,7 +45,7 @@
     "name": "FİLM / DİZİ",
     "kind": "theme",
     "description": "Sinema ve dizi atmosferini yansıtan özgün sahne ve karakter baskıları.",
-    "image": "/img/categories/film-dizi.svg"
+    "image": "/img/photos/midnight-courier-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-07",
@@ -53,7 +53,7 @@
     "name": "GAMING",
     "kind": "theme",
     "description": "Piksel sanatı ve oyun estetiğiyle tasarlanmış, oyuncular için giyim.",
-    "image": "/img/categories/gaming.svg"
+    "image": "/img/photos/pixel-warden-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-08",
@@ -61,7 +61,7 @@
     "name": "COMICS",
     "kind": "theme",
     "description": "Çizgi roman kareleri, gürültü efektleri ve süper kahraman havasında tasarımlar.",
-    "image": "/img/categories/comics.svg"
+    "image": "/img/photos/captain-static-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-09",
@@ -69,7 +69,7 @@
     "name": "DARK ART",
     "kind": "theme",
     "description": "Karanlık estetik, gotik çizgiler ve gizemli semboller.",
-    "image": "/img/categories/dark-art.svg"
+    "image": "/img/photos/hollow-bloom-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-10",
@@ -77,7 +77,7 @@
     "name": "JAPANESE ART",
     "kind": "theme",
     "description": "Geleneksel Japon sanatından ilham alan dalgalar, maskeler ve mürekkep dokuları.",
-    "image": "/img/categories/japanese-art.svg"
+    "image": "/img/photos/neon-ronin-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-11",
@@ -85,7 +85,7 @@
     "name": "TOKIO RIDERS CLUB",
     "kind": "theme",
     "description": "Gece sürüşleri, motor kulüpleri ve neon şehir ışıkları teması.",
-    "image": "/img/categories/tokio-riders-club.svg"
+    "image": "/img/photos/chrome-kitsune-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-12",
@@ -93,7 +93,7 @@
     "name": "CAR MERCH",
     "kind": "theme",
     "description": "Otomobil kültürü, garaj estetiği ve yarış pisti grafikleri.",
-    "image": "/img/categories/car-merch.svg"
+    "image": "/img/photos/rev-syndicate-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-13",
@@ -101,7 +101,7 @@
     "name": "METAL GRUPLARI",
     "kind": "theme",
     "description": "Ağır müzik kültüründen esinlenen, sert çizgili kurgusal grup logoları.",
-    "image": "/img/categories/metal.svg"
+    "image": "/img/photos/iron-requiem-oversize-hoodie-600.webp"
   },
   {
     "id": "cat-14",
@@ -109,6 +109,6 @@
     "name": "DİĞER",
     "kind": "theme",
     "description": "Hiçbir kalıba sığmayan özgün, soyut ve deneysel baskılar.",
-    "image": "/img/categories/diger.svg"
+    "image": "/img/photos/paper-comet-oversize-hoodie-600.webp"
   }
 ]

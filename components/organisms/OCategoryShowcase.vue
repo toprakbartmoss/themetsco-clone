@@ -11,8 +11,8 @@ withDefaults(defineProps<{ title: string; categories: Category[]; showAll?: bool
     <div class="cs__grid">
       <CategoryTile v-for="c in categories" :key="c.slug" :title="c.name" :image="c.image" :to="`/koleksiyon/${c.slug}`" />
       <template v-if="showAll">
-        <CategoryTile title="YENİ GELENLER" image="/img/categories/yeni-gelenler.svg" to="/yeni-gelenler" />
-        <CategoryTile title="TÜM ÜRÜNLER" image="/img/categories/tum-urunler.svg" to="/koleksiyon/tum-urunler" />
+        <CategoryTile title="YENİ GELENLER" image="/img/photos/captain-static-oversize-hoodie-600.webp" to="/yeni-gelenler" />
+        <CategoryTile title="TÜM ÜRÜNLER" image="/img/photos/pixel-warden-oversize-tshirt-600.webp" to="/koleksiyon/tum-urunler" />
       </template>
     </div>
   </section>

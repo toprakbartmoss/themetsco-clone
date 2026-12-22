@@ -7,7 +7,7 @@ import type {
   ProductTypeSlug, ProductVariant, Series, ShippingOption, Size, SizeChart
 } from '../../types'
 import { faqItems, guides, infoPages } from './content'
-import { bannerSvg, categorySvg, guideSvg, productSvg, seriesBannerSvg, seriesLogoSvg, type Rng } from './svg'
+import { bannerSvg, guideSvg, seriesBannerSvg, seriesLogoSvg, type Rng } from './svg'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const DATA = join(ROOT, 'server-api', 'data')
@@ -114,15 +114,41 @@ const COLOR_SETS: ProductColor[][] = [
 ]
 const SIZES: Size[] = ['S', 'M', 'L', 'XL', 'XXL']
 
+// Ürün fotoğraflarındaki (public/img/photos, `npm run photos`) giysi renkleri; seri/tür başına bir renk
+const BLACK: ProductColor = { name: 'Siyah', hex: '#000000' }
+const ANTHRACITE: ProductColor = { name: 'Antrasit', hex: '#3A3D40' }
+const PHOTO_COLORS: Record<string, ProductColor> = {
+  'hollow-bloom': { name: 'Ekru', hex: '#EDE6D6' },
+  'paper-comet': { name: 'Gri Melanj', hex: '#B9BBBD' },
+  'void-pilot/sweatpant-jogger': { name: 'Lacivert', hex: '#2E3A4F' },
+  'void-pilot/short': { name: 'Lacivert', hex: '#2E3A4F' },
+  'neon-ronin/sweatpant-jogger': ANTHRACITE, 'neon-ronin/oversize-hoodie': ANTHRACITE,
+  'neon-ronin/oversize-tshirt': ANTHRACITE, 'neon-ronin/short': ANTHRACITE,
+  'captain-static/oversize-tshirt': ANTHRACITE, 'captain-static/short': ANTHRACITE,
+  'captain-static/oversize-hoodie': ANTHRACITE, 'captain-static/sweatpant-jogger': ANTHRACITE,
+  'iron-requiem/sweatpant-jogger': ANTHRACITE, 'iron-requiem/oversize-hoodie': ANTHRACITE,
+  'iron-requiem/oversize-tshirt': ANTHRACITE, 'iron-requiem/short': ANTHRACITE,
+  'midnight-courier/short': ANTHRACITE, 'rev-syndicate/oversize-tshirt': ANTHRACITE,
+}
+const photoColor = (series: string, type: string): ProductColor =>
+  PHOTO_COLORS[`${series}/${type}`] ?? PHOTO_COLORS[series] ?? BLACK
+const photoPath = (series: string, type: string, w: 600 | 1200) => `/img/photos/${series}-${type}-${w}.webp`
+
 // ---- Kategoriler ----
+// Kutu görselleri: ürün türü için o türün vitrin fotoğrafı, tema için o temanın serisinin hoodie fotoğrafı
+const TYPE_SHOWCASE: Record<ProductTypeSlug, string> = {
+  'oversize-tshirt': 'void-pilot', 'oversize-hoodie': 'neon-ronin', 'sweatpant-jogger': 'chrome-kitsune', 'short': 'rev-syndicate',
+}
+const themeImage = (theme: string): string =>
+  photoPath(SERIES.find((x) => x.theme === theme)?.slug ?? 'paper-comet', 'oversize-hoodie', 600)
 const categories: Category[] = [
   ...TYPES.map((t, i): Category => ({
     id: `cat-${String(i + 1).padStart(2, '0')}`, slug: t.slug, name: t.name, kind: 'type',
-    description: `Tüm ${t.short} modelleri: ${t.desc}.`, image: `/img/categories/${t.slug}.svg`
+    description: `Tüm ${t.short} modelleri: ${t.desc}.`, image: photoPath(TYPE_SHOWCASE[t.slug], t.slug, 600)
   })),
   ...THEMES.map((t, i): Category => ({
     id: `cat-${String(i + 5).padStart(2, '0')}`, slug: t.slug, name: t.name, kind: 'theme',
-    description: t.description, image: `/img/categories/${t.slug}.svg`
+    description: t.description, image: themeImage(t.slug)
   }))
 ]
 const themeName = (slug: string): string => THEMES.find((t) => t.slug === slug)?.name ?? slug.toUpperCase()
@@ -184,25 +210,28 @@ const end = Date.parse('2026-12-20T18:00:00Z')
 const createdAts = shuffled.map(() => new Date(start + rng() * (end - start)).toISOString())
 const newThreshold = [...createdAts].sort().at(-Math.ceil(shuffled.length * 0.2)) ?? ''
 
+// eski SVG ürün maketleri artık kullanılmıyor
 rmSync(join(IMG, 'products'), { recursive: true, force: true })
 const products: Product[] = shuffled.map((d, i): Product => {
   const n = i + 1
   const code = `TMT-${String(n).padStart(5, '0')}`
   const name = `${d.series.name.toUpperCase()} ${d.motif} ${d.type.name}`
-  const colors = pick([COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[1], COLOR_SETS[2]] as ProductColor[][])
+  // Fotoğraflar gelmeden önce renk ve stok rastgele seçiliyordu. Aynı rastgele sayı sırası korunuyor ki
+  // fiyat, puan ve tarih gibi sonraki değerler değişmesin; ilk rengin stokları fotoğraftaki renge aktarılıyor.
+  const legacyColors = pick([COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[0], COLOR_SETS[1], COLOR_SETS[2]] as ProductColor[][])
   const { price, oldPrice } = priceFor(d.type.slug)
-  const variants: ProductVariant[] = colors.flatMap((c) => SIZES.map((size): ProductVariant => ({
-    sku: `${code}-${size}-${c.name.slice(0, 3).toUpperCase()}`, size, color: c.name, stock: rng() < 0.12 ? 0 : int(1, 40)
-  })))
-  const imgCount = rng() < 0.5 ? 2 : 3
-  const imgRng = seeded(code)
-  const images: ProductImage[] = Array.from({ length: imgCount }, (_, k) => {
-    const file = `${code.toLowerCase()}-${k + 1}.svg`
-    write(join(IMG, 'products', file), productSvg({
-      type: d.type.slug, series: d.series.name, garmentFill: (colors[k === 1 ? 1 : 0] ?? (colors[0] as ProductColor)).hex, index: k, rng: imgRng
-    }))
-    return { src: `/img/products/${file}`, alt: `${name} görsel ${k + 1}` }
-  })
+  const legacyStock = legacyColors.flatMap(() => SIZES.map(() => (rng() < 0.12 ? 0 : int(1, 40))))
+  const colors = [photoColor(d.series.slug, d.type.slug)]
+  const color = colors[0] as ProductColor
+  const variants: ProductVariant[] = SIZES.map((size, k): ProductVariant => ({
+    sku: `${code}-${size}-${color.name.slice(0, 3).toLocaleUpperCase('tr')}`, size, color: color.name, stock: legacyStock[k] ?? 0
+  }))
+  rng() // eski görsel sayısı seçimi; sıra korunsun
+  const images: ProductImage[] = [{
+    src: photoPath(d.series.slug, d.type.slug, 600),
+    large: photoPath(d.series.slug, d.type.slug, 1200),
+    alt: `${name} (${color.name})`,
+  }]
   const sold = Math.floor(5 + Math.pow(rng(), 2.2) * 900)
   const vars = { series: d.series.name, motif: d.motif.toLocaleLowerCase('tr'), desc: d.type.desc }
   return {
@@ -305,8 +334,6 @@ for (const s of series) {
   write(join(IMG, 'series', `${s.slug}.svg`), seriesBannerSvg(s.name, s.tagline, seeded(`b-${s.slug}`)))
   write(join(IMG, 'series', `${s.slug}-logo.svg`), seriesLogoSvg(s.name, seeded(`l-${s.slug}`)))
 }
-for (const c of categories) write(join(IMG, 'categories', `${c.slug}.svg`), categorySvg(seeded(`c-${c.slug}`)))
-for (const extra of ['tum-urunler', 'yeni-gelenler']) write(join(IMG, 'categories', `${extra}.svg`), categorySvg(seeded(`c-${extra}`)))
 for (const b of banners) write(join(IMG, 'banners', `${b.id}.svg`), bannerSvg(1920, 700, seeded(`h-${b.id}`)))
 for (const c of campaigns) write(join(IMG, 'banners', `campaign-${c.slug}.svg`), bannerSvg(1920, 700, seeded(`k-${c.slug}`)))
 for (const g of guides) write(join(IMG, 'guides', `${g.slug}.svg`), guideSvg(seeded(`g-${g.slug}`)))

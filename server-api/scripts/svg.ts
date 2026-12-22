@@ -1,4 +1,3 @@
-import type { ProductTypeSlug } from '../../types'
 
 export type Rng = () => number
 
@@ -48,63 +47,6 @@ function graphic(style: number, cx: number, cy: number, sc: number, rng: Rng, in
   return g.join('')
 }
 
-function garment(type: ProductTypeSlug, fill: string, stroke: string): string {
-  const a = `fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"`
-  const l = `fill="none" stroke="${stroke}" stroke-width="4"`
-  switch (type) {
-    case 'oversize-hoodie':
-      return `<path d="M215 125 L120 150 L45 520 L110 535 L160 330 L160 670 L440 670 L440 330 L490 535 L555 520 L480 150 L385 125 Q300 185 215 125Z" ${a}/>`
-        + `<path d="M215 125 Q300 10 385 125 Q300 185 215 125Z" ${a}/><path d="M250 120 Q300 70 350 120" ${l}/>`
-        + `<path d="M205 540 L395 540 L415 620 L185 620Z" ${l}/><path d="M270 165 V245 M330 165 V245" ${l}/>`
-    case 'sweatpant-jogger':
-      return `<path d="M170 90 L430 90 L450 140 L475 690 L355 690 L300 270 L245 690 L125 690 L150 140Z" ${a}/>`
-        + `<path d="M165 125 H435" ${l}/><path d="M300 125 V270" ${l}/><path d="M125 650 H245 M355 650 H475" ${l}/>`
-    case 'short':
-      return `<path d="M165 200 L435 200 L465 520 L335 520 L300 340 L265 520 L135 520Z" ${a}/>`
-        + `<path d="M170 235 H430" ${l}/><path d="M280 235 V290 M320 235 V290" ${l}/>`
-    default:
-      return `<path d="M205 110 L130 135 L55 255 L125 295 L165 245 L165 665 L435 665 L435 245 L475 295 L545 255 L470 135 L395 110 Q300 175 205 110Z" ${a}/>`
-        + `<path d="M205 110 Q300 175 395 110" ${l}/>`
-  }
-}
-
-export interface ProductSvgOpts {
-  type: ProductTypeSlug
-  series: string
-  garmentFill: string
-  index: number
-  rng: Rng
-}
-
-/** Ürün görseli: index 0 koyu zemin ön baskı, 1 gri zemin yakın plan, 2 arka baskı */
-export function productSvg({ type, series, garmentFill, index, rng }: ProductSvgOpts): string {
-  const dark = index !== 1
-  const bg = dark ? '#151515' : '#D9D9D9'
-  const lightGarment = garmentFill.toLowerCase() === '#ffffff'
-  const ink = lightGarment ? '#111111' : WHITE
-  const accent = lightGarment ? '#2E7D00' : NEON
-  const stroke = lightGarment ? '#999999' : dark ? '#444444' : '#555555'
-  const style = Math.floor(rng() * 5)
-  const small = type === 'sweatpant-jogger' || type === 'short'
-  const label = esc(series.toUpperCase())
-  let print: string
-  if (index === 1) {
-    print = graphic(style, 300, small ? 380 : 360, small ? 0.9 : 1.5, rng, ink, accent)
-  } else if (index === 2) {
-    print = `<text x="300" y="330" fill="${ink}" font-family="Arial,sans-serif" font-weight="700" font-size="30" text-anchor="middle" textLength="220" lengthAdjust="spacingAndGlyphs">${label}</text>`
-      + `<rect x="190" y="350" width="220" height="6" fill="${accent}"/>`
-  } else if (small) {
-    const cx = 215
-    print = graphic(style, cx, 380, 0.45, rng, ink, accent)
-      + `<text x="${cx}" y="450" fill="${ink}" font-family="Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle" textLength="80" lengthAdjust="spacingAndGlyphs">${label}</text>`
-  } else {
-    print = graphic(style, 300, 340, 1, rng, ink, accent)
-      + `<text x="300" y="470" fill="${ink}" font-family="Arial,sans-serif" font-weight="700" font-size="24" text-anchor="middle" textLength="200" lengthAdjust="spacingAndGlyphs">${label}</text>`
-  }
-  return wrap(600, 750, `<rect width="600" height="750" fill="${bg}"/>${garment(type, garmentFill, stroke)}${print}`)
-}
-
-/** Soyut zemin: koyu degrade + geometrik şekiller */
 function art(w: number, h: number, rng: Rng): string {
   const s: string[] = [`<rect width="${w}" height="${h}" fill="#0B0B0B"/>`]
   const n = 7 + Math.floor(rng() * 4)
@@ -138,11 +80,6 @@ export function seriesLogoSvg(name: string, rng: Rng): string {
   const style = Math.floor(rng() * 5)
   return wrap(400, 400, `<rect width="400" height="400" fill="#0B0B0B"/>${graphic(style, 200, 160, 1.3, rng, WHITE, NEON)}`
     + words.map((wd, i) => `<text x="200" y="${320 + i * 34}" fill="${WHITE}" font-family="Arial,sans-serif" font-weight="700" font-size="30" text-anchor="middle" letter-spacing="3">${esc(wd)}</text>`).join(''))
-}
-
-/** Kategori kutusu görseli: 4:5 soyut desen. Başlık görselin üstüne değil, arayüzdeki şeride yazılır. */
-export function categorySvg(rng: Rng): string {
-  return wrap(600, 750, art(600, 750, rng))
 }
 
 export const guideSvg = (rng: Rng): string => wrap(1200, 630, art(1200, 630, rng))
