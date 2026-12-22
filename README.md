@@ -43,7 +43,7 @@ Uygulama: http://localhost:3000. API: http://localhost:3001/api/health. Emulator
 
 Emulator verisi kalıcı değildir: emulator her yeniden başlatıldığında `npm run seed` tekrar çalıştırılmalıdır.
 
-Seed ile gelen test hesabının bilgileri `firebase/seed.ts` dosyasının başında. Bu hesap yalnız yerel emulator'de var. Ödeme adımında test kartı olarak `4242 4242 4242 4242` kullanılabilir. Ödeme simüle edilir ve kart bilgisi hiçbir yere gönderilmez.
+Seed ile gelen test hesaplarının (müşteri ve admin) bilgileri `firebase/seed.ts` dosyasının başında. Bu hesaplar yalnız yerel emulator'de var. Ödeme adımında test kartı olarak `4242 4242 4242 4242` kullanılabilir. Ödeme simüle edilir ve kart bilgisi hiçbir yere gönderilmez.
 
 Gerçek bir Firebase projesi kullanmak için `.env` içindeki `NUXT_PUBLIC_FIREBASE_*` değerlerini doldurun ve `NUXT_PUBLIC_FIREBASE_USE_EMULATOR=false` yapın. Kuralları yüklemek için `firebase deploy --only firestore` komutunu çalıştırın.
 
@@ -102,6 +102,19 @@ Bu komut sırasıyla şunları yapar:
 Yalnız kuralları güncellemek için `npm run deploy:rules` yeterli.
 
 Render'ın ücretsiz servisi 15 dakika boşta kalınca uyur; ilk istek 30–50 sn gecikebilir. Demo öncesi API adresini (`/api/health`) bir kez açmak yeterli.
+
+## Yönetim paneli
+
+`/yonetim` adresinde bulunur. Bütün siparişleri listeler; özet kutuları, durum filtresi ve arama içerir. Sipariş durumu listeden ya da detay sayfasından (`/yonetim/siparis/:id`) değiştirilebilir. Müşteri bu değişikliği **Hesabım → Siparişlerim** sayfasındaki zaman çizelgesinde görür.
+
+- **Admin kimdir:** Firestore'da `admins/{uid}` belgesi olan kullanıcı. Admin olan kullanıcının hesap menüsünde **YÖNETİM** bağlantısı görünür.
+- **Yetki nerede denetlenir:** Asıl denetim `firebase/firestore.rules` içinde.
+  - Admin bütün siparişleri okuyabilir.
+  - Admin yalnız `status` ve `updatedAt` alanlarını, izinli bir değere değiştirebilir.
+  - `admins` koleksiyonuna istemciden yazılamaz.
+  - `admin` middleware'i yalnız arayüzü yönlendirir.
+- **Gerçek projede admin eklemek:** Firebase konsolunda **Firestore → Veri** bölümünden `admins` koleksiyonunu oluştur. Belge kimliği olarak kullanıcının UID'sini yaz (**Authentication → Users** listesinde görünür); belge içine herhangi bir alan eklenebilir, ör. `addedAt`.
+- **Kural testleri:** Emulator kapalıyken `npm run test:rules` komutu emulator'ü açıp kuralları 9 senaryoyla test eder. Senaryolardan bazıları: başkasının siparişini okuma, kendini admin yapma, adminin tutar değiştirmesi.
 
 ## Klasör yapısı
 
@@ -171,7 +184,7 @@ Modal ve çekmeceler:
 
 ## Bilinen eksikler
 
-- Ödeme, kargo ve stok simüledir. Sipariş durumunu ilerleten bir yönetim paneli yoktur, siparişler `alindi` durumunda kalır.
+- Ödeme, kargo ve stok simüledir. Sipariş durumu yönetim panelinden elle ilerletilir.
 - Google ile giriş eklenmedi, yalnız e-posta/şifre var.
 - Her seri ve ürün türü için tek bir fotoğraf var (10 seri × 4 tür = 40 tasarım). Aynı serinin aynı türdeki farklı ürünleri (ör. bir serinin 7 tişörtü) aynı görseli paylaşıyor.
 - Kategori başlıklarındaki Türkçe/İngilizce karışık kelimelerde başlık biçimi her zaman kusursuz değil (ör. "Metal Gruplari").
