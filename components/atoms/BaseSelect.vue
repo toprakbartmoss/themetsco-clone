@@ -11,11 +11,20 @@ withDefaults(defineProps<{
 }>(), { placeholder: undefined, invalid: false, disabled: false, id: undefined, name: undefined })
 
 const model = defineModel<string>({ default: '' })
+
+// aria-label, aria-describedby gibi öznitelikler <select>'e; class/style dış kapsayıcıya
+defineOptions({ inheritAttrs: false })
+const attrs = useAttrs()
+const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }))
+const controlAttrs = computed(() => {
+  const { class: _class, style: _style, ...rest } = attrs
+  return rest
+})
 </script>
 
 <template>
-  <span class="select" :class="{ 'select--invalid': invalid }">
-    <select :id="id" v-model="model" class="select__control" :name="name" :disabled="disabled" :aria-invalid="invalid || undefined">
+  <span class="select" :class="{ 'select--invalid': invalid }" v-bind="rootAttrs">
+    <select :id="id" v-bind="controlAttrs" v-model="model" class="select__control" :name="name" :disabled="disabled" :aria-invalid="invalid || undefined">
       <option v-if="placeholder" value="" disabled>{{ placeholder }}</option>
       <option v-for="o in options" :key="o.value" :value="o.value">{{ o.label }}</option>
     </select>
