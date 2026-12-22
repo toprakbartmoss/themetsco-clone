@@ -8,7 +8,10 @@ export interface ProductColor {
 }
 
 export interface ProductImage {
+  /** kart ve listeler için (600px) */
   src: string
+  /** ürün detayı ve büyütme için (1200px); yoksa src kullanılır */
+  large?: string
   alt: string
 }
 

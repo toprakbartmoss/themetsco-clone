@@ -24,7 +24,7 @@ function step(dir: 1 | -1) {
     </ul>
 
     <div v-if="current" class="gal__main">
-      <BaseImage :src="current.src" :alt="current.alt" ratio="4/5" :lazy="false" />
+      <BaseImage :src="current.large ?? current.src" :alt="current.alt" ratio="3/4" :lazy="false" />
       <button type="button" class="gal__zoom" aria-label="Görseli büyüt" @click="zoomed = true"><BaseIcon name="zoom" :size="18" /></button>
       <template v-if="images.length > 1">
         <button type="button" class="gal__nav gal__nav--prev" aria-label="Önceki görsel" @click="step(-1)"><BaseIcon name="chevron-left" /></button>
@@ -33,7 +33,7 @@ function step(dir: 1 | -1) {
     </div>
 
     <ModalShell v-model="zoomed" size="lg">
-      <BaseImage v-if="current" :src="current.src" :alt="current.alt" ratio="4/5" />
+      <BaseImage v-if="current" :src="current.large ?? current.src" :alt="current.alt" ratio="3/4" />
     </ModalShell>
   </div>
 </template>
@@ -59,6 +59,6 @@ function step(dir: 1 | -1) {
   .gal__thumb { width: 76px; }
   .gal__nav { display: none; }
   /* görsel ekrana sığsın: genişlik, yüksekliği (100vh - başlıklar) olacak şekilde sınırlanır */
-  .gal__main { flex: 0 1 auto; width: min(100%, calc((100vh - 190px) * 0.8)); margin-inline: auto; }
+  .gal__main { flex: 0 1 auto; width: min(100%, calc((100vh - 190px) * 0.75)); margin-inline: auto; }
 }
 </style>
