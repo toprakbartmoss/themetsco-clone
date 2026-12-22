@@ -1,6 +1,6 @@
 # THEMETSCO Klonu — Web Programlama Dönem Projesi
 
-**themetsco.com** ön yüzünün Nuxt 3 ile yapılmış, eğitim amaçlı bir klonu. Yayımlanmaz, ticari değildir. Hedef sitenin logosu, görselleri ve metinleri kullanılmamıştır. Ürün ve seri adları kurgusaldır, görseller script ile üretilmiş SVG maketlerdir.
+**themetsco.com** ön yüzünün Nuxt 3 ile yapılmış, eğitim amaçlı bir klonu. Yayımlanmaz, ticari değildir. Hedef sitenin logosu, görselleri ve metinleri kullanılmamıştır. Ürün ve seri adları kurgusaldır. Ürün fotoğrafları bu proje için yapay zekâyla (Gemini) üretilmiş tasarımlardır; banner ve seri logoları script ile üretilmiş SVG'lerdir.
 
 ## Hedef site ve seçim gerekçesi
 
@@ -52,7 +52,8 @@ Gerçek bir Firebase projesi kullanmak için `.env` içindeki `NUXT_PUBLIC_FIREB
 | `npm run dev` / `npm run api` | Nuxt / Express ayrı ayrı |
 | `npm run build` | Üretim derlemesi |
 | `npm run generate` | API'yi başlatıp statik çıktı üretir (`.output/public`) |
-| `npm run data` | Örnek veriyi ve SVG görselleri yeniden üretir (deterministik) |
+| `npm run data` | Örnek veriyi ve SVG banner/logo görsellerini yeniden üretir (deterministik) |
+| `npm run photos` | `collections/` klasöründeki asıl ürün fotoğraflarını 600/1200px WebP'ye çevirir (ImageMagick gerekir; asıl dosyalar repoda yok, çıktılar `public/img/photos` içinde) |
 | `npm run typecheck` / `npm run typecheck:api` | Nuxt ve Express tip kontrolü |
 | `npm run lint` | ESLint (Atomic Design katman kuralı dahil) |
 | `npm test` | Vitest birim testleri |
@@ -172,7 +173,7 @@ Modal ve çekmeceler:
 
 - Ödeme, kargo ve stok simüledir. Sipariş durumunu ilerleten bir yönetim paneli yoktur, siparişler `alindi` durumunda kalır.
 - Google ile giriş eklenmedi, yalnız e-posta/şifre var.
-- Ürün görselleri gerçek fotoğraf değil, üretilmiş SVG maketlerdir.
+- Her seri ve ürün türü için tek bir fotoğraf var (10 seri × 4 tür = 40 tasarım). Aynı serinin aynı türdeki farklı ürünleri (ör. bir serinin 7 tişörtü) aynı görseli paylaşıyor.
 - Kategori başlıklarındaki Türkçe/İngilizce karışık kelimelerde başlık biçimi her zaman kusursuz değil (ör. "Metal Gruplari").
 
 ## Yapay zeka kullanımı
