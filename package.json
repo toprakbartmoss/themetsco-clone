@@ -21,7 +21,8 @@
     "generate:prod": "concurrently -k -s first -n api,gen \"npm:api:start\" \"wait-on tcp:3001 && nuxt generate --dotenv .env.production\"",
     "deploy": "npm run generate:prod && firebase deploy --only hosting,firestore",
     "deploy:rules": "firebase deploy --only firestore",
-    "photos": "tsx server-api/scripts/import-photos.ts"
+    "photos": "tsx server-api/scripts/import-photos.ts",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-rules-test \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
     "@fontsource/space-grotesk": "^5.3.1",
@@ -36,6 +37,7 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/test-utils": "^4.5.0",
     "@types/cors": "^2.8.19",
