@@ -20,7 +20,8 @@
     "seed": "tsx firebase/seed.ts",
     "generate:prod": "concurrently -k -s first -n api,gen \"npm:api:start\" \"wait-on tcp:3001 && nuxt generate --dotenv .env.production\"",
     "deploy": "npm run generate:prod && firebase deploy --only hosting,firestore",
-    "deploy:rules": "firebase deploy --only firestore"
+    "deploy:rules": "firebase deploy --only firestore",
+    "photos": "tsx server-api/scripts/import-photos.ts"
   },
   "dependencies": {
     "@fontsource/space-grotesk": "^5.3.1",

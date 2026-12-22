@@ -11,3 +11,6 @@ dist
 .firebase
 firebase-debug.log
 firestore-debug.log
+
+# Ürün fotoğraflarının asıl dosyaları (88 MB); web sürümleri public/img/photos içinde (npm run photos)
+collections/
