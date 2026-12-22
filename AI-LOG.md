@@ -121,3 +121,13 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
   - Kategori kutuları da fotoğraflara geçti.
 - **Yakalanan hata:** İlk denemede renk sayısı değişince üreticinin rastgele sayı sırası kaydı ve 160 ürünün fiyat, puan ve satış sayıları da değişti. Eski rastgele çağrılar aynen korunarak düzeltildi; şimdi yalnız görsel, renk ve varyant alanları değişiyor, stoklar da aynı kalıyor. Bu, eski ve yeni JSON alan alan karşılaştırılarak doğrulandı.
 - **Bilinen sınır:** Her seri+tür için tek tasarım var. Aynı serinin aynı türdeki farklı ürünleri aynı görseli paylaşıyor.
+
+## 16. 22.12.2026 — Claude Code (Opus 5.5) — Yönetim (admin) paneli
+- **İstem:** "Admin paneli yap, siparişleri oradan göreyim."
+- **Tasarım kararı:** Yetki istemcide değil Firestore kurallarında. Admin, `admins/{uid}` belgesi olan kullanıcı; bu koleksiyona istemciden yazılamıyor. Admin bütün siparişleri okuyabiliyor ve yalnız `status`/`updatedAt` alanlarını izinli değerlere çevirebiliyor (`diff().affectedKeys().hasOnly(...)`).
+- **Doğrulama:**
+  - **Kural testleri:** `@firebase/rules-unit-testing` ile 9 kural testi yazıldı. Ardından okuma kuralı bilerek `signedIn()`'e gevşetildi; 2 test düştü, kural geri alınınca 9/9 geçti. Bu, testlerin kuralı gerçekten sınadığını gösteriyor.
+  - **Tarayıcı:** Misafir giriş sayfasına yönlendiriliyor. Normal kullanıcı "yetkin yok" uyarısıyla hesabına dönüyor. Admin paneli görüyor ve durum değişikliği emulator'deki belgeye yazılıyor (REST ile kontrol edildi).
+- **Yeniden kullanım:** Müşterinin sipariş detay görünümü `OOrderDetail` organism'ine çıkarıldı; müşteri ve admin sayfaları aynı bileşeni kullanıyor.
+- **Yan bulgu:** `BaseSelect` kendisine verilen `aria-label`/`aria-describedby`'ı dış `<span>`'e yazıyordu. Adres formundaki hata bağlantısı da bu yüzden çalışmıyordu. `inheritAttrs: false` ile özniteliklerin `<select>`'e iletilmesi sağlandı.
+- **Bilinen sınır:** Fotoğraflardan önce verilmiş siparişler eski SVG görsel adreslerini saklıyor; o siparişlerde ürün görseli yer tutucu görünüyor.
