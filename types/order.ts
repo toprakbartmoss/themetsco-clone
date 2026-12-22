@@ -23,6 +23,8 @@ export interface Order {
   couponCode: string | null
   status: OrderStatus
   createdAt: string
+  /** admin durumu son değiştirdiğinde */
+  updatedAt?: string
 }
 
 export type OrderInput = Omit<Order, 'id' | 'uid' | 'status' | 'createdAt'>
