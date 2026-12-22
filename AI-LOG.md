@@ -110,3 +110,14 @@ Her kayıt: tarih, araç/model, görev, istem özeti, çıktının değerlendirm
   - Sıralama ve arama, doğrudan açılışta doğru sonuç veriyor.
 - **Elle düzeltme:** Bir komut zincirinde ara adım başarısız olunca `render.yaml` hiç yazılmamış; commit sırasında fark edildi ve yeniden oluşturuldu.
 - **Ders:** "Build başarılı" demek, render modlarının istendiği gibi çalıştığı anlamına gelmiyor; build çıktısındaki rota listesi de okunmalı.
+
+## 15. 22.12.2026 — Claude Code (Opus 5.5) — Ürün fotoğraflarının yerleştirilmesi
+- **İstem:** "collections klasörüne sitedeki kurgusal isimlerle aynı isimli tasarımlar koydum, onları yerlerine yerleştir."
+- **Girdi:** Gemini ile üretilmiş 40 JPEG (1728×2304, toplam 88 MB). Dosya adlarında seri bilgisi yoktu.
+- **Yöntem:** Görseller numaralı kontakt sayfalarında tek tek incelendi. Her biri bir seri ve ürün türüyle eşlendi; sonuç 10 seri × 4 tür, eksiksiz ve tekrarsız. Eşleme `server-api/scripts/import-photos.ts` içinde açıkça yazılı. Script görselleri 600 ve 1200 px WebP'ye çeviriyor (6,2 MB). Asıl dosyalar repoya girmiyor.
+- **Veri:**
+  - Ürünler seri+tür fotoğrafını kullanıyor.
+  - Ürün rengi fotoğraftaki giysiye göre ayarlandı: ekru, gri melanj, lacivert, antrasit.
+  - Kategori kutuları da fotoğraflara geçti.
+- **Yakalanan hata:** İlk denemede renk sayısı değişince üreticinin rastgele sayı sırası kaydı ve 160 ürünün fiyat, puan ve satış sayıları da değişti. Eski rastgele çağrılar aynen korunarak düzeltildi; şimdi yalnız görsel, renk ve varyant alanları değişiyor, stoklar da aynı kalıyor. Bu, eski ve yeni JSON alan alan karşılaştırılarak doğrulandı.
+- **Bilinen sınır:** Her seri+tür için tek tasarım var. Aynı serinin aynı türdeki farklı ürünleri aynı görseli paylaşıyor.
