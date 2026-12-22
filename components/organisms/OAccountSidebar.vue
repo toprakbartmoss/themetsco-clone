@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const { user, logout } = useAuth()
+const admin = useAdminStore()
+// yönetim bağlantısı yalnız admin hesaplarında görünür (asıl yetki Firestore kurallarında)
+watch(() => user.value?.uid, (uid) => {
+  if (uid) admin.checkAdmin().catch(() => {})
+}, { immediate: true })
 
 const links = [
   { label: 'PROFİLİM', to: '/hesabim', icon: 'user' as const, exact: true },
@@ -30,6 +35,9 @@ const links = [
       >
         <BaseIcon :name="l.icon" :size="18" /> {{ l.label }}
       </NuxtLink>
+      <NuxtLink v-if="user && admin.isAdmin" to="/yonetim" class="side__link side__admin" active-class="is-active">
+        <BaseIcon name="shield" :size="18" /> YÖNETİM
+      </NuxtLink>
       <button v-if="user" type="button" class="side__link side__logout" @click="logout">
         <BaseIcon name="log-out" :size="18" /> ÇIKIŞ YAP
       </button>
@@ -52,6 +60,7 @@ const links = [
 .side__link:hover { color: var(--c-text); }
 .side__link.is-active { color: var(--c-on-accent); background: var(--c-accent); border-color: var(--c-accent); }
 .side__logout:hover { color: var(--c-danger); }
+.side__admin { color: var(--c-accent); border-color: var(--c-accent); }
 @media (min-width: 1200px) {
   .side__nav { flex-direction: column; overflow: visible; }
   .side__link { border-color: transparent; }
