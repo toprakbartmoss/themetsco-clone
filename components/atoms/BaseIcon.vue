@@ -4,7 +4,7 @@ export type IconName =
   | 'chevron-left' | 'chevron-right' | 'chevron-down' | 'chevron-up' | 'arrow-right'
   | 'plus' | 'minus' | 'trash' | 'filter' | 'eye' | 'zoom' | 'share' | 'check'
   | 'star' | 'star-half' | 'truck' | 'shield' | 'package' | 'map-pin' | 'edit'
-  | 'log-out' | 'instagram' | 'alert'
+  | 'log-out' | 'instagram' | 'alert' | 'refresh'
 
 const props = withDefaults(defineProps<{
   name: IconName
@@ -49,6 +49,7 @@ const ICONS: Record<IconName, string[]> = {
   'log-out': ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'm16 17 5-5-5-5', 'M21 12H9'],
   'instagram': ['M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z', 'M16 11.37a4 4 0 1 1-7.91 1.18 4 4 0 0 1 7.91-1.18z', 'M17.5 6.5h.01'],
   'alert': ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z', 'M12 9v4', 'M12 17h.01'],
+  'refresh': ['M21 12a9 9 0 0 1-15.5 6.2L3 16', 'M3 21v-5h5', 'M3 12a9 9 0 0 1 15.5-6.2L21 8', 'M21 3v5h-5'],
 }
 
 const paths = computed(() => ICONS[props.name].map(p => (p.startsWith('!') ? { d: p.slice(1), fill: true } : { d: p, fill: false })))
