@@ -32,7 +32,7 @@ npm run emulators   # Firebase Auth + Firestore emulator (demo projesi, giriş g
 ```
 
 ```bash
-npm run seed        # emulator'e test kullanıcısı, adres, sipariş ve yorum ekler (bir kez)
+npm run seed        # emulator'e test kullanıcısı, adres, sipariş ve yorum ekler
 ```
 
 ```bash
@@ -40,6 +40,8 @@ npm run dev:all     # Express API (3001) + Nuxt (3000) birlikte
 ```
 
 Uygulama: http://localhost:3000. API: http://localhost:3001/api/health. Emulator arayüzü: http://localhost:4000.
+
+Emulator verisi kalıcı değildir: emulator her yeniden başlatıldığında `npm run seed` tekrar çalıştırılmalıdır.
 
 Seed ile gelen test hesabının bilgileri `firebase/seed.ts` dosyasının başında. Bu hesap yalnız yerel emulator'de var. Ödeme adımında test kartı olarak `4242 4242 4242 4242` kullanılabilir. Ödeme simüle edilir ve kart bilgisi hiçbir yere gönderilmez.
 
