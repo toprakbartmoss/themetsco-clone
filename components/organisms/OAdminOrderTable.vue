@@ -17,7 +17,7 @@ const shortId = (id: string) => id.slice(0, 8).toUpperCase()
     </div>
     <ul class="aot__list">
       <li v-for="o in orders" :key="o.id" class="aot__row" :class="`is-${o.status}`">
-        <NuxtLink :to="`/yonetim/siparis/${o.id}`" class="aot__id">#{{ shortId(o.id) }}</NuxtLink>
+        <NuxtLink :to="`/admin/siparis/${o.id}`" class="aot__id">#{{ shortId(o.id) }}</NuxtLink>
         <span class="aot__date">{{ formatDate(o.createdAt) }}</span>
         <span class="aot__customer">
           <strong>{{ o.address.fullName }}</strong>
@@ -33,7 +33,7 @@ const shortId = (id: string) => id.slice(0, 8).toUpperCase()
           :aria-label="`#${shortId(o.id)} siparişinin durumu`"
           @update:model-value="v => emit('status', o.id, v as OrderStatus)"
         />
-        <BaseButton class="aot__detail" size="sm" variant="secondary" :to="`/yonetim/siparis/${o.id}`">DETAY</BaseButton>
+        <BaseButton class="aot__detail" size="sm" variant="secondary" :to="`/admin/siparis/${o.id}`">DETAY</BaseButton>
       </li>
     </ul>
   </div>

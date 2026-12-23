@@ -96,8 +96,10 @@ export default defineNuxtConfig({
     '/giris': { ssr: false },
     '/uye-ol': { ssr: false },
     '/sifremi-unuttum': { ssr: false },
-    '/yonetim': { ssr: false },
-    '/yonetim/**': { ssr: false },
+    '/admin': { ssr: false },
+    '/admin/**': { ssr: false },
+    // eski adres
+    '/yonetim': { redirect: '/admin' },
   },
 
   nitro: {

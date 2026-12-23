@@ -35,10 +35,10 @@ const links = [
       >
         <BaseIcon :name="l.icon" :size="18" /> {{ l.label }}
       </NuxtLink>
-      <NuxtLink v-if="user && admin.isAdmin" to="/yonetim" class="side__link side__admin" active-class="is-active">
+      <NuxtLink v-if="user && admin.isAdmin" to="/admin" class="side__link side__admin" active-class="is-active">
         <BaseIcon name="shield" :size="18" /> YÖNETİM
       </NuxtLink>
-      <button v-if="user" type="button" class="side__link side__logout" @click="logout">
+      <button v-if="user" type="button" class="side__link side__logout" @click="logout()">
         <BaseIcon name="log-out" :size="18" /> ÇIKIŞ YAP
       </button>
     </nav>

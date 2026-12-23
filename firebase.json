@@ -8,10 +8,13 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "ignore": ["firebase.json", "**/.*"],
+    "redirects": [
+      { "source": "/yonetim", "destination": "/admin", "type": 301 }
+    ],
     "rewrites": [
       { "source": "/siparis-onay/**", "destination": "/200.html" },
       { "source": "/hesabim/siparislerim/**", "destination": "/200.html" },
-      { "source": "/yonetim/siparis/**", "destination": "/200.html" }
+      { "source": "/admin/siparis/**", "destination": "/200.html" }
     ],
     "headers": [
       {

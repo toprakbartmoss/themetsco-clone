@@ -46,7 +46,7 @@ async function save() {
 
 <template>
   <div class="ao">
-    <PageTitleBar :title="`SİPARİŞ #${shortId}`" back-to="/yonetim" />
+    <PageTitleBar :title="`SİPARİŞ #${shortId}`" back-to="/admin" />
 
     <div v-if="state === 'loading'" class="ao" aria-busy="true">
       <BaseSkeleton height="90px" />
@@ -56,7 +56,7 @@ async function save() {
       <BaseButton variant="secondary" @click="load">TEKRAR DENE</BaseButton>
     </EmptyState>
     <EmptyState v-else-if="state === 'notfound' || !order" icon="package" title="Sipariş bulunamadı">
-      <BaseButton to="/yonetim">SİPARİŞLERE DÖN</BaseButton>
+      <BaseButton to="/admin">SİPARİŞLERE DÖN</BaseButton>
     </EmptyState>
 
     <template v-else>
