@@ -57,10 +57,11 @@ export function useAuth() {
     await sendPasswordResetEmail(auth, email.trim())
   }
 
-  async function logout() {
+  /** redirect null verilirse çıkıştan sonra sayfada kalınır */
+  async function logout(redirect: string | null = '/') {
     const { auth } = useFirebase()
     await signOut(auth)
-    await navigateTo('/')
+    if (redirect) await navigateTo(redirect)
   }
 
   return {
