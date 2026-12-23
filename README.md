@@ -105,7 +105,7 @@ Render'ın ücretsiz servisi 15 dakika boşta kalınca uyur; ilk istek 30–50 s
 
 ## Yönetim paneli
 
-`/yonetim` adresinde bulunur. Bütün siparişleri listeler; özet kutuları, durum filtresi ve arama içerir. Sipariş durumu listeden ya da detay sayfasından (`/yonetim/siparis/:id`) değiştirilebilir. Müşteri bu değişikliği **Hesabım → Siparişlerim** sayfasındaki zaman çizelgesinde görür.
+`/admin` adresinde bulunur. Giriş yapılmamışsa `/admin/giris` yönetim giriş sayfası açılır; yetkisiz hesapla girilirse bu sayfa durumu açıklar. Bütün siparişleri listeler; özet kutuları, durum filtresi ve arama içerir. Sipariş durumu listeden ya da detay sayfasından (`/admin/siparis/:id`) değiştirilebilir. Müşteri bu değişikliği **Hesabım → Siparişlerim** sayfasındaki zaman çizelgesinde görür.
 
 - **Admin kimdir:** Firestore'da `admins/{uid}` belgesi olan kullanıcı. Admin olan kullanıcının hesap menüsünde **YÖNETİM** bağlantısı görünür.
 - **Yetki nerede denetlenir:** Asıl denetim `firebase/firestore.rules` içinde.
